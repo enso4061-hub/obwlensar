@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="de" data-single>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111417">
+<title>Kapitel 1 · ÖBWL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318191d'/%3E%3Cpath d='M4 7Q10 5 16 10Q22 5 28 7V24Q22 22 16 26Q10 22 4 24ZM16 10V26' fill='none' stroke='%23e4bd7d' stroke-width='2'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#111417;--paper:#15191d;--bar:#15181c;--panel:#1a1e23;--elev:#21262c;--ink:#f4f3ef;--text:#ced2d7;--mute:#a3aab3;--line:#2d3238;--edge:#393e45;--gold:#e7bf81;--warm:#2d2822;--sky:#91bedc;--cool:#1b2832;--ok:#89d4b0;--error:#ffa59a;--nav:272px;--top:64px;--tab:57px;--gap:clamp(32px,5vw,88px);--font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root[data-light]{color-scheme:light;--bg:#fafbfc;--paper:#f5f6f7;--bar:#f2f4f6;--panel:white;--elev:#e9edf0;--ink:#1b2631;--text:#374451;--mute:#586674;--line:#dce1e6;--edge:#c9d1d9;--gold:#855516;--warm:#f6ecdb;--sky:#236188;--cool:#e7f2fa;--ok:#116544;--error:#ab3634}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--tab) + var(--top) + 18px);background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;font:1.04rem/1.65 var(--font);color:var(--text);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+body.drawer,body:has(dialog[open]){overflow:hidden}
+body.collapsed{--nav:0px}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:transparent;padding:0;cursor:pointer;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.5;cursor:default}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a.jump{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:var(--gold)}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0}
+h1,h2,h3,h4,dt,b,strong,legend{color:var(--ink);font-weight:620}
+h2,h3,h4{line-height:1.28;text-wrap:pretty;letter-spacing:-.025em}
+h2{font-size:clamp(1.46rem,2.1vw,1.88rem)}
+h3{font-size:1.22rem}
+h4{font-size:1.07rem}
+p{max-width:76ch;text-wrap:pretty}
+ul,ol{padding-left:1.35em}
+li+li{margin-top:9px}
+small,.ref{font-size:.875rem;line-height:1.5;color:var(--mute)}
+.muted{color:var(--mute)}
+.icon{width:1.19em;height:1.19em;flex:none;vertical-align:middle}
+[data-icon]{display:inline-flex;flex:none}
+.iconbtn{color:var(--mute);width:38px;height:38px;border-radius:8px;flex-shrink:0;font-size:1.06rem}
+.iconbtn[aria-pressed=true]{color:var(--gold)}
+.iconbtn[aria-pressed=true] .icon{fill:currentColor}
+.iconbtn:hover,.minor:not(:disabled):hover,.end :hover,.search:hover{background:var(--elev);color:var(--ink)}
+.skip{position:fixed;left:8px;top:-200px;z-index:99;background:var(--gold);color:var(--bg);padding:10px}
+.skip:focus{top:8px}
+.mobile{display:none}
+.spacer{flex:1}
+aside{position:fixed;inset:0 auto 0 0;width:var(--nav);z-index:8;background:var(--bar);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:0 18px;overscroll-behavior:contain}
+.brand{display:flex;gap:13px;align-items:center;padding:30px 11px 26px;color:var(--ink);font-size:1.5rem;font-weight:690;letter-spacing:-.045em;line-height:1.15}
+.brand span{display:block;color:var(--mute);font-size:.845rem;line-height:1.45;font-weight:450;letter-spacing:.015em}
+.logo{width:38px;height:37px;color:var(--gold)}
+.brand button{margin-left:auto}
+.search{width:100%;border:1px solid var(--edge);background:var(--panel);color:var(--mute);border-radius:9px;min-height:42px;padding:0 12px;justify-content:flex-start;font-size:.92rem;gap:10px}
+kbd{margin-left:auto;border:1px solid var(--edge);border-radius:4px;padding:0 6px;font: .79rem/1.45 var(--font)}
+nav h2{margin:32px 12px 12px;font-size:.755rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--text);font-size:.96rem;gap:13px;padding:9px 11px;border-radius:8px;line-height:1.35;letter-spacing:-.01em;margin:2px 0}
+nav .num{font-variant-numeric:tabular-nums;font-size:.865rem;color:var(--mute);letter-spacing:.02em;min-width:21px;text-align:center}
+nav a:hover,.matches a:hover{background:var(--elev);color:var(--ink)}
+nav a[aria-current],nav a[aria-current] .num{background:var(--warm);color:var(--gold);font-weight:600}
+.checked{display:none;margin-left:auto}
+.done .checked{display:flex;color:var(--ok);font-size:.86rem}
+nav .shortcut{font-size:.91rem;min-height:39px;color:var(--text)}
+.shortcut .icon{color:var(--mute);width:20px}
+nav h2:nth-of-type(2){border-top:1px solid var(--line);margin-top:22px;padding-top:25px}
+nav{padding-bottom:32px}
+.progress{margin-top:auto;padding:21px 0 max(23px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-inline:11px;font-size:.89rem}
+.progress div{display:flex;justify-content:space-between}
+.progress b{font-weight:550}
+.progress strong{color:var(--gold)}
+.hint{color:var(--mute);font-size:.83rem;margin-top:8px}
+.hint:hover{text-decoration:underline}
+progress{display:block;width:100%;height:5px;border:0;border-radius:9px;background:var(--edge);margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--edge)}
+progress::-webkit-progress-value{background:var(--gold)}
+progress::-moz-progress-bar{background:var(--gold)}
+main{margin-left:var(--nav);min-width:0}
+.wrap{width:min(calc(100% - var(--gap)*2),1020px);margin-inline:auto}
+header,.tabrow{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar,.tabs{display:flex;align-items:center;height:var(--top);gap:14px;color:var(--text);font-size:.91rem}
+.bar .iconbtn:first-child{margin-left:-9px;margin-right:2px}
+.bar .iconbtn:last-child{margin-right:-9px}
+.crumb,.saved{color:var(--mute)}
+.sep{color:var(--mute);opacity:.6}
+.saved:hover,.tabs button:hover,.tabs a:hover{color:var(--gold)}
+.divider{width:1px;height:22px;background:var(--line);margin-inline:5px 0}
+.save-count{color:var(--gold);font-size:.82rem}
+.save-count:empty{display:none}
+.hero{background:linear-gradient(95deg,var(--bg) 26%,var(--paper));overflow:hidden}
+.cover{min-height:245px;position:relative;display:flex;align-items:center;padding:47px 0 41px}
+.etch{width:56%;max-width:590px;min-width:450px;position:absolute;bottom:0;right:-5%;color:var(--gold);opacity:.78;mask-image:linear-gradient(90deg,transparent 1%,#000 29%,#000 84%,transparent 100%);pointer-events:none}
+:root[data-light] .etch{opacity:.77}
+.caption{position:relative;z-index:1;max-width:65%}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.79rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650;line-height:1.2}
+.eyebrow span{background:var(--gold);height:1.5px;width:25px}
+.eyebrow em{height:3px;width:3px;background:currentColor;border-radius:50%;margin:0 3px}
+.eyebrow .icon{margin-right:-4px;margin-top:-1px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,4.4vw,4.25rem);line-height:1.1;letter-spacing:-.045em;margin:20px 0 24px;text-wrap:balance;hyphens:auto}
+.meta,.meta span,.tabs a,.ref{display:flex;align-items:center}
+.meta{gap:20px;flex-wrap:wrap;font-size:.915rem;color:var(--mute);line-height:1.3}
+.meta span,.ref{gap:7px}
+.meta .icon{width:17px}
+.tabrow{top:var(--top);z-index:4}
+.tabs{height:var(--tab);gap:32px}
+.tabs a,.tabs button{height:100%;color:var(--mute);gap:9px;font-size:.965rem;font-weight:550;position:relative}
+.tabs button{font-weight:450}
+.tabs button .icon:last-of-type{width:15px}
+.tabs .selected{color:var(--gold)}
+.tabs .selected:after{content:'';position:absolute;inset:auto 0 -1px;background:var(--gold);height:2px}
+.reading{padding-bottom:48px}
+.topic,#aufgaben{padding:42px 0;border-bottom:1px solid var(--line)}
+.topic:first-child{padding-top:36px}
+.section-title,.topic footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.section-title h2{hyphens:auto}
+.section-title .iconbtn{margin-right:-7px}
+.topic>*+*,.detail-body>*+*,.open>*+*{margin-top:16px}
+.topic>.section-title+p{margin-top:12px}
+.topic>h3{margin-top:27px}
+.topic footer{margin-top:25px;flex-wrap:wrap;gap:10px}
+.ref .icon{width:16px}
+[data-learn]{font-size:.91rem;color:var(--mute);min-height:34px}
+[data-learn][aria-pressed=true]{color:var(--ok)}
+[data-learn]:hover{color:var(--gold)}
+.circle{width:17px;height:17px;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:50%}
+.circle svg{width:12px;height:12px;stroke-width:3}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:24px 20px}
+.tile{border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--bg-tile) 48%,var(--panel));padding:23px 25px;--accent:var(--gold);--bg-tile:var(--warm)}
+.tile+.tile{--accent:var(--sky);--bg-tile:var(--cool)}
+.tile h3{display:flex;gap:13px;align-items:center;font-size:1.32rem;color:var(--accent);font-weight:600;margin-bottom:17px;letter-spacing:-.022em;hyphens:auto}
+.tile h3 .icon{width:27px;height:27px;stroke-width:1.55}
+.tile li::marker{font-size:.85em;color:var(--accent)}
+.tile li{padding-left:4px}
+.tile ul{padding-left:1em}
+.tile p,.tile li{line-height:1.58;font-size:1.015rem}
+.tile li+li{margin-top:12px}
+.tile b{font-weight:600}
+details{border:1px solid var(--line);background:var(--paper);border-radius:11px}
+details+details{margin-top:10px!important}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:550;padding:16px 19px;font-size:1rem;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;width:7px;height:7px;transform:rotate(45deg);margin:0 3px 4px auto;flex-shrink:0;color:var(--mute)}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+summary:hover{color:var(--gold)}
+summary .icon{color:var(--gold);width:21px;height:21px}
+.detail-body{padding:3px 20px 21px}
+.say .detail-body{border-left:2px solid var(--gold);margin:4px 22px 22px;padding:0 0 0 18px}
+.say p{font-size:1.1rem}
+dl>div{display:grid;grid-template-columns:minmax(150px,27%) minmax(0,1fr);gap:22px;padding:16px 0}
+dl>div+div{border-top:1px solid var(--line)}
+dt{hyphens:auto}
+dd,dt{line-height:1.55}
+.formula{padding:15px 20px;background:var(--cool);border-radius:9px;color:var(--text);display:flex;gap:11px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums;line-height:1.5}
+.formula b{color:var(--sky);hyphens:auto}
+.formula+.formula{margin-top:8px}
+.note{padding:4px 0 4px 16px;border-left:2px solid var(--gold);color:var(--text);font-size:1rem;max-width:75ch}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+td,th{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;line-height:1.45;font-weight:400;hyphens:auto}
+th{color:var(--ink);font-weight:560}
+thead{background:var(--elev)}
+.switcher{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin-block:20px}
+.choices{display:flex;gap:7px;flex-wrap:wrap}
+.choices button{padding:9px 14px;min-height:42px;border-radius:8px;font-size:.94rem;color:var(--text);border:1px solid var(--edge);font-weight:550;hyphens:auto}
+.choices button:hover{border-color:var(--gold)}
+.choices button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.panes{margin-top:17px}
+.panes>div>*+*{margin-top:12px}
+.graph .choices{justify-content:center}
+.diagram{width:min(100%,520px);margin:20px auto;display:block;font-family:var(--font)}
+.graph .panes p{margin-inline:auto}
+.practice{max-width:560px;margin:20px auto 0}
+.pad{width:100%;border:1px solid var(--edge);background:var(--bg);border-radius:11px;display:block;margin:12px auto;cursor:crosshair;touch-action:none;user-select:none}
+.pens{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pens button{min-height:44px;padding:8px 12px;border:1px solid var(--edge);border-radius:8px;font-size:.92rem}
+[data-pen=offer]{color:var(--gold)}
+[data-pen=demand]{color:var(--sky)}
+.pens button[aria-pressed=true]{border-color:currentColor;background:var(--elev)}
+.practice small{display:block;margin-top:12px}
+.diagram text{font-size:15px}
+.pyramid .choices{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pyramid button{width:100%;max-width:550px;border:0;background:var(--cool);border-radius:5px;padding:10px 4px}
+.pyramid button:nth-child(1){width:min(56%,290px)}
+.pyramid button:nth-child(2){width:min(67%,355px)}
+.pyramid button:nth-child(3){width:min(78%,420px)}
+.pyramid button:nth-child(4){width:min(89%,485px)}
+.pyramid .panes{text-align:center}
+#aufgaben h2{margin-block:14px 8px}
+#quiz{border:1px solid var(--edge);background:var(--paper);margin:24px 0;border-radius:16px;padding:clamp(18px,3vw,34px)}
+.qbar,.actions,.stat,.dialogtop,.matches a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qbar{font-size:.92rem;color:var(--mute)}
+.steps{display:flex;gap:6px;margin-block:6px 21px}
+.steps button{height:26px;flex:1}
+.steps button:before{content:'';display:block;width:100%;height:5px;background:var(--edge);border-radius:4px}
+.steps .pass:before{background:var(--ok)}
+.steps .fail:before{background:var(--error)}
+.steps .current:before{background:var(--gold)}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{font-size:1.2rem;padding:0;line-height:1.45}
+fieldset .muted{margin:6px 0 17px;font-size:.93rem}
+.answer{display:flex;gap:13px;align-items:center;cursor:pointer;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:15px;margin-top:9px;line-height:1.43}
+.answer:has(input:checked){border-color:var(--gold)}
+.answer:has(input:disabled){cursor:default}
+.answer input{accent-color:var(--gold);width:18px;height:18px;flex:none;margin:0}
+.answer.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--panel))}
+.answer.wrong{border-color:var(--error)}
+.validation{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:.87rem}
+.correct .validation,.ok h4{color:var(--ok)}
+.wrong .validation,.no h4{color:var(--error)}
+.feedback{padding-top:20px}
+.feedback h4{display:flex;align-items:center;gap:8px}
+.feedback p,.summary{margin-top:10px}
+.actions{margin-top:24px;flex-wrap:wrap;gap:8px}
+.primary,.minor,.end>*{font-size:.94rem;font-weight:570;min-height:42px;border-radius:9px;padding:10px 16px}
+.primary{color:var(--bg);background:var(--gold)}
+.minor,.end>*{color:var(--text);border:1px solid var(--edge)}
+.open{margin-top:32px}
+.open .muted{margin-top:5px}
+.end{margin:30px 0;display:flex;justify-content:space-between;gap:10px}
+.source{font-size:.84rem;color:var(--mute)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--edge);border-radius:18px;width:min(560px,94vw);max-height:85dvh;padding:0 24px 24px;box-shadow:0 22px 64px #0005}
+dialog::backdrop,.shade{background:#06090cc2}
+.dialogtop{padding:20px 0 16px;background:var(--panel);position:sticky;top:0}
+.dialogtop h2{font-size:1.32rem}
+dialog input{width:100%;border:1px solid var(--edge);background:var(--bg);height:48px;border-radius:10px;padding:0 12px;font-size:1rem}
+.matches,.hits{margin-top:15px}
+.matches a,.stat{padding:12px 8px;border-top:1px solid var(--line);font-size:1rem}
+.matches small{display:block;margin-top:4px;color:var(--mute)}
+.matches .icon{color:var(--gold)}
+.reset{margin-top:24px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;font-size:.95rem;font-weight:550;border-radius:10px;z-index:8;max-width:90%;width:max-content;box-shadow:0 8px 20px #0002;pointer-events:none}
+@media(min-width:931px){.collapsed aside{display:none}}
+@media(max-height:870px) and (min-width:931px){
+ .brand{padding-block:21px 19px}
+ nav h2{margin-block:20px 8px}
+ nav a{min-height:38px;padding-block:7px}
+ nav .shortcut{min-height:34px}
+ nav h2:nth-of-type(2){margin-top:15px;padding-top:17px}
+ nav{padding-bottom:18px}
+ .progress{padding-block:15px}
+}
+@media(max-width:1180px){
+ :root{--gap:40px;--nav:250px}
+ aside{padding-inline:13px}
+ .etch{min-width:0;width:58%;right:-7%}
+ .cover{min-height:215px}
+ .tile{padding:20px}
+ .duo{gap:14px}
+ .meta{gap:12px}
+}
+@media(max-width:930px){
+ :root{--nav:0px;--gap:5.5vw;--top:58px;--tab:54px}
+ .mobile{display:inline-flex}
+ aside{display:none;width:min(322px,89vw);padding-inline:19px}
+ .drawer aside{display:flex}
+ .shade{position:fixed;inset:0;z-index:7}
+ .cover{min-height:216px}
+ h1{font-size:clamp(2.35rem,5.55vw,3.8rem)}
+ .brand{padding-block:20px}
+ .bar{gap:9px}
+ .bar .mobile{display:none}
+ .etch{width:60%}
+}
+@media(max-width:680px){
+ :root{--gap:21px;--top:54px;--tab:51px}
+ body{font-size:1rem;line-height:1.64}
+ .bar .mobile{display:flex}
+ .bar{gap:4px}
+ .bar .iconbtn:first-child{margin-right:5px}
+ .crumb,.sep,.saved>span,.divider,.tabs button .icon:last-child{display:none}
+ .saved{padding:8px;min-height:40px;min-width:38px;gap:3px}
+ .bar .icon,.saved .icon{width:20px;height:20px}
+ .cover{min-height:205px;align-items:flex-start;padding:31px 0 25px}
+ .caption{max-width:100%;width:100%}
+ .etch{width:77%;right:-22%;bottom:16px;opacity:.5;mask-image:linear-gradient(90deg,transparent 9%,#000 65%,#000 95%)}
+ .eyebrow{font-size:.75rem;letter-spacing:.115em;gap:7px}
+ .eyebrow span{width:18px}
+ .eyebrow em{margin:0 1px}
+ h1{font-size:clamp(2.15rem,8.5vw,2.7rem);margin:15px 0 21px;max-width:78%;text-shadow:0 2px 8px var(--bg)}
+ .meta{gap:13px;font-size:.825rem}
+ .meta span{gap:5px}
+ .meta .icon{width:15px;height:15px}
+ .tabs{gap:21px}
+ .tabs a,.tabs button{font-size:.93rem;gap:6px}
+ .tabs button{min-width:32px}
+ .tabs button .icon{width:19px}
+ .topic,#aufgaben{padding:30px 0}
+ .topic:first-child{padding-top:25px}
+ .section-title{align-items:flex-start;gap:8px}
+ .section-title .iconbtn{margin-top:-3px}
+ .topic .section-title+p{margin-top:10px}
+ .duo{grid-template-columns:1fr;margin-block:19px}
+ .tile{padding:18px 19px}
+ .tile h3{font-size:1.22rem;margin-bottom:13px;gap:11px}
+ .tile li,.tile p{font-size:1rem}
+ .tile li+li{margin-top:9px}
+ dl>div{display:block;padding-block:13px}
+ dd{margin-top:5px}
+ .tile h3 .icon{width:24px;height:24px}
+ summary{padding:14px;gap:9px}
+ .detail-body{padding:2px 14px 16px}
+ .say .detail-body{margin:4px 15px 18px;padding-left:13px}
+ .formula{gap:6px;padding:13px}
+ .formula span:last-child{width:100%}
+ .formula b{max-width:92%}
+ .switcher{padding:13px}
+ .choices{gap:5px}
+ .choices button{flex:1 1 auto;padding:9px;font-size:.9rem}
+ .pyramid button{padding-inline:2px}
+ .pyramid button:nth-child(1){width:66%}
+ .pyramid button:nth-child(2){width:74%}
+ .pyramid button:nth-child(3){width:82%}
+ .pyramid button:nth-child(4){width:91%}
+ .diagram{width:calc(100% + 10px);margin-left:-5px}
+ .scroll{margin-inline:-5px}
+ td,th{padding:10px 6px;font-size:.92rem}
+ .ref,[data-learn]{font-size:.855rem}
+ .topic footer{margin-top:17px}
+ .actions{gap:6px}
+ .minor,.primary,.end>*{font-size:.91rem;padding:10px 12px}
+ .answer{padding:12px 10px;gap:9px}
+ .validation span{display:none}
+ #quiz{padding:16px;margin-inline:-5px}
+ legend{font-size:1.105rem}
+ .steps{gap:3px}
+ dialog{padding-inline:17px}
+}
+@media(max-width:425px){
+ .tabs button span{display:none}
+ .tabs{gap:19px}
+ h1{max-width:85%}
+ .hero .etch{bottom:30px;width:87%;right:-28%}
+ .meta{gap:10px}
+ .meta span{gap:4px}
+}
+@media(max-width:680px){
+ body[data-chapter="7"] h1{max-width:60%;margin:16px 0 23px;font-size:clamp(2.27rem,9.5vw,2.7rem);line-height:1.04}
+ body[data-chapter="4"] h1,body[data-chapter="3"] h1{max-width:100%;font-size:clamp(1.95rem,8vw,2.7rem)}
+ body[data-chapter="5"] h1{max-width:95%}
+ body[data-chapter="7"] .etch{width:80%;bottom:46px;right:-20%;opacity:.68;mask-image:linear-gradient(90deg,transparent 11%,#000 46%,#000 97%)}
+ body:not([data-chapter="7"]) .etch{opacity:.23;bottom:40px}
+ .diagram text{font-size:16px}
+ .hero .meta{width:max-content;max-width:100%}
+}
+@media(min-width:681px) and (max-width:1090px){
+ h1{font-size:2.33rem}
+ body[data-chapter="4"] h1{font-size:2.17rem}
+}
+@media(max-width:365px){
+ :root{--gap:16px}
+ .meta .icon{display:none}
+ .meta{gap:12px}
+ .tabs{gap:10px}
+ .tile{padding:16px}
+ .steps{gap:2px}
+ .minor,.primary{padding-inline:9px}
+}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('oebwl.theme')==='light')document.documentElement.dataset.light=''}catch{}</script>
+<a class="skip" href="#lernstoff">Zum Lernstoff</a>
+<div class="shade" hidden></div>
+<aside aria-label="Kapitelnavigation" id="sidebar"></aside>
+<main id="main"></main>
+<dialog id="dialog" aria-labelledby="modalHeading"></dialog>
+<div class="toast" role="status" hidden></div>
+<script>function engraving(){
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const P=(d,attr='')=>'<path d="'+d+'" '+attr+'/>';
+  const R=(x,y,w,h,fill='var(--paper)',a='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+a+'/>';
+  const C=(x,y,r,a='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+a+'/>';
+  const G=(x,y,inside,t='')=>'<g transform="translate('+x+' '+y+') '+t+'">'+inside+'</g>';
+  const hatch='url(#hatch)', deep='url(#deep)', paper='var(--paper)', solid='fill="var(--paper)"';
+  let seed=877;
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  function tree(x,y,s){
+    let leaves='',wood='';
+    function branch(x,y,a,l,d){
+      const X=x+Math.sin(a)*l,Y=y-Math.cos(a)*l;
+      wood+=P('M'+x+' '+y+' L'+X+' '+Y,'stroke-width="'+(.25+d*.22)+'"');
+      if(d<3){
+        let curve='';
+        for(let i=0;i<32;i++){
+          let theta=i*Math.PI/16,r=4+rand()*5;
+          curve+=(i?'L':'M')+(X+r*Math.cos(theta))+' '+(Y+r*Math.sin(theta));
+        }
+        leaves+=P(curve+'Z','fill="'+paper+'" stroke-width=".55"')+P(curve+'Z','fill="'+(rand()>.5?hatch:deep)+'" stroke="none" opacity=".8"')
+      }
+      if(d){branch(X,Y,a-rand()*.9,l*.73,d-1);branch(X,Y,a+rand()*.9,l*.75,d-1)}
+    }
+    branch(0,0,.03,32,5);
+    return G(x,y,leaves+wood,'scale('+s+')')
+  }
+  function windowAt(x,y,w,h,arch){
+    let frame=arch?'M0 '+h+'V'+w/2+'a'+w/2+' '+w/2+' 0 0 1 '+w+' 0V'+h+'Z':'M0 0h'+w+'v'+h+'H0Z';
+    return G(x,y,P(frame,'fill="'+deep+'"')+G(1.7,2.1,P(frame),'scale(.78 .88)')+P('M'+w/2+' 3V'+h+'M1 '+h/2+'H'+(w-1)+'M1 '+(h/2+2)+'H'+(w-1))+R(-2,h,w+4,2)+(!arch?R(-1,-2,w+2,2):'')); 
+  }
+  let wing=R(0,0,168,108)+R(0,0,168,108,hatch,'opacity=".36"')+R(-2,0,172,3)+R(-1,4,170,3,deep)+R(-1,9,170,2)+R(-1,55,170,4)+R(-2,58,172,2,deep)+R(0,97,168,5,hatch)+R(-1,103,170,3)+repeat(18,i=>P('M0 '+(11+i*5)+'h168','opacity=".32"'))+repeat(6,i=>G(10+27*i,0,windowAt(0,17,14,30,true)+windowAt(0,66,14,23,false)))+repeat(7,i=>R(i*27,10,3,86,hatch))+repeat(41,i=>R(1+i*4,5,1.8,2));
+  wing=P('M-3 -2 L16 -31H160L170 -2Z','fill="'+paper+'"')+P('M-3 -2 L16 -31H160L170 -2Z','fill="'+hatch+'"')+repeat(12,i=>P('M'+(15-i*1.6)+' '+(-30+2.4*i)+'H161','opacity=".6"'))+repeat(4,i=>G(22+36*i,-16,R(0,0,11,13)+R(2,2,7,10,deep)+P('M-3 0L5 -6L14 0Z',solid)))+wing;
+  let col=R(-11,0,22,3)+R(-9,3,18,3,hatch)+P('M-8 6L-5 11H5L8 6Z',solid)+R(-6,10,12,2)+P('M-5 12L-7 87H7L5 12Z',solid)+repeat(6,i=>P('M'+(i*1.7-4.25)+' 12L'+(i*2.35-5.88)+' 87','stroke-width=".72"'))+R(-8,87,16,2)+R(-9,90,18,2,hatch)+R(-11,92,22,4);
+  let tower=P("M-52 87Q-50 37 0 26Q50 37 52 87Z",solid)+P("M-52 87Q-50 37 0 26Q50 37 52 87Z",'fill="'+hatch+'"')+repeat(15,i=>P('M0 26 Q'+((i-7)*6.8)+' 35 '+((i-7)*7.4)+' 87'))+R(-10,22,20,5)+R(-8,10,16,12,hatch)+repeat(4,i=>R(-8+i*5,10,1.5,12))+P('M-11 10L0 3L11 10ZM0 3V-5',solid)+C(0,-5,1.6,solid)+R(-55,79,110,5)+R(-56,84,112,3,hatch)+R(-51,88,102,18)+repeat(10,i=>R(-49+i*10,90,6,12,deep));
+  let temple=R(-110,113,220,112)+R(-110,113,220,112,hatch)+repeat(19,i=>P('M-110 '+(119+i*5.7)+'h220','opacity=".36"'))+repeat(5,i=>windowAt(-90+i*40,146,20,71,true))+repeat(6,i=>G(-100+i*40,130,col))+R(-115,112,230,4)+R(-112,116,224,11,hatch)+R(-115,127,230,3)+repeat(28,i=>R(-110+i*8,117,4,8))+P("M-122 112L0 56L122 112Z",solid)+P("M-111 109L0 60L111 109ZM-98 107L0 64L98 107Z")+P('M-91 106L0 67L91 106Z','fill="'+hatch+'"')+C(0,88,15,solid)+C(0,88,12)+C(0,88,10)+repeat(12,i=>'<path transform="rotate('+(i*30)+' 0 88)" d="M0 78v2"/>')+P("M-5 84L0 88L5 80",'stroke-width="1.6"')+repeat(5,i=>R(-114-i*4,226+i*3.1,228+i*8,3.1,i%2?hatch:paper));
+  return '<svg aria-hidden="true" viewBox="0 0 630 270" class="etch" fill="none" stroke="currentColor" stroke-width=".85" stroke-linejoin="round"><defs><pattern id="hatch" width="3.1" height="3.1" patternUnits="userSpaceOnUse"><path d="M0 3.1L3.1 0" opacity=".67" stroke-width=".62"/></pattern><pattern id="deep" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke-width="1.3"/></pattern></defs>'+
+  '<g opacity=".28">'+repeat(6,i=>P('M'+(130+80*i)+' '+(8+rand()*45)+'V261'))+repeat(5,i=>P('M25 '+(66+42*i)+'h575'))+C(345,188,168)+C(345,188,172)+P("M345 0V259M60 187L550 9M96 16L620 212",'stroke-dasharray="4 5"')+'</g>'+
+  '<g opacity=".45">'+repeat(32,i=>{let x=rand()*590+15,y=48+rand()*110;return P('M'+x+' '+y+'h'+(rand()*55))})+'</g>'+
+  '<g opacity=".75">'+G(65,136,wing,'skewY(-5)')+G(625,136,wing,'scale(-1 1) skewY(-5)')+'</g>'+G(345,8,tower+temple)+P('M2 249H630M104 253H551M156 257H527')+
+  tree(122,250,.84)+tree(64,250,1.28)+tree(552,249,.63)+tree(602,251,1.11)+repeat(28,i=>P('M'+(rand()*560)+' '+(250+rand()*13)+'h'+(rand()*62),'opacity=".7"'))+'</svg>'
+}
+</script>
+<script>const chapters={}, tests={}, openTasks={};
+const ch=(id,short,title,pages,sections)=>chapters[id]={id,short,title,pages,sections};
+const part=(id,name,ref,html)=>({id,name,ref,html});
+const standalone=location.protocol==='file:' || document.documentElement.hasAttribute('data-single');
+const route=(n,id='')=>standalone?'#k'+n+(id?'/'+id:''):(n===1?'index':'kapitel-'+n)+'.html'+(id?'#'+id:'');
+const jump=(n,id,label)=>'<a class="jump" href="'+route(n,id)+'">'+label+'</a>';
+const entries=rows=>'<dl>'+rows.map(([t,d])=>'<div><dt>'+t+'</dt><dd>'+d+'</dd></div>').join('')+'</dl>';
+const details=(title,body,cl='')=>'<details class="'+cl+'"><summary>'+title+'</summary><div class="detail-body">'+body+'</div></details>';
+const say=(question,answer)=>details('<span data-icon="mic"></span><span>'+question+'</span>','<p>„'+answer+'“</p>','say');
+const formula=(l,r)=>'<div class="formula"><b>'+l+'</b><span>=</span><span>'+r+'</span></div>';
+const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const duo=(a,b)=>'<div class="duo">'+[a,b].map(([t,list,icon])=>'<div class="tile"><h3>'+(icon?'<span data-icon="'+icon+'"></span>':'')+t+'</h3>'+(typeof list==='string'?list:'<ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>')+'</div>').join('')+'</div>';
+const note=t=>'<p class="note">'+t+'</p>';
+const tabs=(title,items,index=0,cl='')=>'<div class="switcher '+cl+'"><div class="choices" role="group" aria-label="'+title+'">'+items.map(([t],i)=>'<button type="button" aria-pressed="'+(i===index)+'" data-switch="'+i+'">'+t+'</button>').join('')+'</div><div class="panes" aria-live="polite">'+items.map(([,t],i)=>'<div '+(i===index?'':'hidden')+'>'+t+'</div>').join('')+'</div></div>';
+const calc=(title,ref,body)=>details('<span data-icon="calc"></span><span>'+title+'</span>',body+'<small>Rechnung aus den Angaben auf '+ref+'.</small>','calc');
+const fmt=(n,d=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function marketGraph(mode){
+  const pos=[[186,120,306,'3,00'],[118,198,198,'5,00'],[43,120,260,'7,50']][mode];
+  const [y,a,b,p]=pos;
+  return `<svg role="img" aria-label="Angebot steigt und Nachfrage fällt. ${['Nachfrageüberhang bei 3 Euro.','Am Punkt G sind Angebot und Nachfrage gleich.','Angebotsüberhang bei 7,50 Euro.'][mode]}" viewBox="0 0 380 265" class="diagram">
+  <g stroke="currentColor" fill="none" stroke-width="1.15"><path d="M37 24V231H365M33 31L37 24L41 31M358 227L365 231L358 235"/>
+  <path d="M37 ${y}H${b}V231 M${a} ${y}V231" stroke-dasharray="4 4" opacity=".8"/>
+  <path d="M63 212 Q91 200 120 186 Q167 156 198 118 Q233 77 260 43 L272 22" stroke="var(--gold)" stroke-width="2.7"/>
+  <path d="M101 22L120 43 Q159 90 198 118 Q250 159 306 186 L348 206" stroke="var(--sky)" stroke-width="2.7"/>
+  ${mode!==1?'<path d="M'+a+' '+y+'H'+b+'" stroke-width="3"/><circle fill="var(--gold)" stroke="var(--panel)" cx="'+(mode?a===b?a:b:a)+'" cy="'+y+'" r="5"/><circle fill="var(--sky)" stroke="var(--panel)" cx="'+(mode?a:b)+'" cy="'+y+'" r="5"/>':''}
+  <circle cx="198" cy="118" r="5.2" stroke="var(--panel)" fill="currentColor"/></g>
+  <g font-size="13" fill="currentColor"><text x="4" y="15">Preis (€)</text><text x="365" y="259" text-anchor="end">Menge (kg)</text>
+  <text x="205" y="111" font-weight="700">G</text><text x="266" y="16" fill="var(--gold)">Angebot</text><text x="75" y="16" fill="var(--sky)">Nachfrage</text>
+  <text x="31" y="${y+4}" text-anchor="end">${p}</text>${mode!==1?'<text x="120" y="248" text-anchor="middle">80</text><text x="'+b+'" y="248" text-anchor="middle">'+(mode?'160':'200')+'</text>':''}</g></svg>`;
+}
+function market(){
+  return tabs('Preis wählen',[
+    ['3,00 €',marketGraph(0)+'<p><b>Nachfrageüberhang.</b> Bei diesem Preis werden 80 kg angeboten und 200 kg nachgefragt. Die Nachfrage ist größer als das Angebot.</p>'],
+    ['5,00 €',marketGraph(1)+'<p><b>Gleichgewicht G.</b> Die Kurven schneiden sich. Die angebotene und die nachgefragte Menge stimmen überein. Für G ist keine genaue Menge beschriftet.</p>'],
+    ['7,50 €',marketGraph(2)+'<p><b>Angebotsüberhang.</b> Bei diesem Preis werden 160 kg angeboten und 80 kg nachgefragt. Das Angebot ist größer als die Nachfrage.</p>']
+  ],1,'graph')+'<small>Vereinfachte Zeichnung nach der Abbildung auf Folie 19. Die Werte sind dort abgelesen.</small>'
+}
+function price(){
+  return tabs('Preisabsatzfunktion',[0,1].map((k)=>{
+    let x=k?222:145,y=k?125:86;
+    return [k?'Preis p₂':'Preis p₁',`<svg role="img" aria-label="Bei niedrigerem Preis steigt die mögliche Verkaufsmenge." class="diagram" viewBox="0 0 380 230"><g stroke="currentColor" fill="none"><path d="M46 20V185H355M42 26L46 20L50 26M349 181L355 185L349 189"/><path d="M46 36L342 185" stroke="var(--sky)" stroke-width="3"/><path d="M46 ${y}H${x}V185" stroke-dasharray="5 3" stroke="var(--gold)" stroke-width="2"/></g><circle cx="${x}" cy="${y}" r="5" fill="var(--gold)"/><g fill="currentColor" font-size="14"><text x="7" y="14">Preis</text><text x="350" y="221" text-anchor="end">Verkaufsmenge</text><text x="4" y="41">pₘₐₓ</text><text x="340" y="201" text-anchor="middle">xₘₐₓ</text><text x="20" y="${y+3}">${k?'p₂':'p₁'}</text><text x="${x}" y="202" text-anchor="middle">${k?'x₂':'x₁'}</text></g></svg>`+(k?'Beim niedrigeren Preis p₂ ist die mögliche Absatzmenge x₂ größer.':'Beim höheren Preis p₁ ist die mögliche Absatzmenge x₁ kleiner.')]
+  }),0,'graph')
+}
+function pyramid(){
+  let levels=[['Selbstverwirklichung','Eigene Möglichkeiten verwirklichen.'],['Wertschätzung und Einfluss','Anerkennung erhalten und mitbestimmen.'],['Soziale Bedürfnisse','Mit anderen verbunden sein.'],['Sicherheitsbedürfnisse','Sich sicher fühlen.'],['Physiologische Bedürfnisse','Körperliche Grundbedürfnisse wie Hunger und Durst.']];
+  return tabs('Ebene der Pyramide',levels,4,'pyramid')
+}
+function sketch(){
+ return details('Preis-Mengen-Diagramm selbst zeichnen',`<p>Zeichne mit dem Finger oder der Maus erst das Angebot und dann die Nachfrage. Wo liegt der Schnittpunkt G? Blende die Linien der Vorlage zum Vergleich ein.</p>
+ <div class="practice">
+ <div class="pens"><button data-pen="offer" aria-pressed="true">Angebot</button><button data-pen="demand" aria-pressed="false">Nachfrage</button></div>
+ <svg class="pad" aria-label="Zeichenfläche mit Preisachse und Mengenachse" viewBox="0 0 380 265">
+ <g stroke="currentColor" fill="none" stroke-width="1.25"><path d="M37 24V231H365M33 31L37 24L41 31M358 227L365 231L358 235"/></g>
+ <g font-size="15" fill="currentColor"><text x="4" y="16">Preis (€)</text><text x="366" y="255" text-anchor="end">Menge (kg)</text></g>
+ <g class="strokes" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></g>
+ <g class="guide" visibility="hidden"><g stroke-dasharray="5 4" fill="none" stroke-width="2.3"><path d="M63 212 Q91 200 120 186 Q167 156 198 118 Q233 77 260 43 L272 22" stroke="var(--gold)"/><path d="M101 22L120 43 Q159 90 198 118 Q250 159 306 186 L348 206" stroke="var(--sky)"/></g><circle cx="198" cy="118" r="5" fill="currentColor"/><text x="205" y="108" font-size="15" fill="currentColor">G</text></g>
+ </svg>
+ <div class="pens"><button data-act="clearDraw">Löschen</button><button data-act="guide" aria-pressed="false">Vorlage einblenden</button></div>
+ <small>Vereinfachte Vorlage nach Folie 19. Deine Zeichnung bleibt bis zum Seitenwechsel sichtbar.</small></div>`)
+}
+function vases(){
+  return calc('Vasen aus Glas · Formel ausprobieren','Folie 51','<p>Aus 10 kg Glas entstehen 100 Vasen. Glas kostet 12 € je kg. Eine Vase hat einen Wert von 70 €.</p>'+tabs('Vergleich',[
+  ['Mengen','<b>Produktivität</b><p>100 Vasen ÷ 10 kg = <strong>'+100/10+' Vasen je kg</strong></p>'],
+  ['Werte','<b>Wirtschaftlichkeit</b><p>(100 × 70 €) ÷ (10 × 12 €) ≈ <strong>'+fmt(100*70/(10*12))+'</strong></p>Hier zählt nur der angegebene Glaseinsatz.']])+'<p>Bei gleichem Einsatz erhöht eine um 10 % größere Ausbringungsmenge die Produktivität um 10 %. Für die wertmäßige Wirtschaftlichkeit zählt der Wert der Leistung im Verhältnis zu den Kosten.</p>')
+}
+function revenue(){
+  return calc('Gewinn und Umsatzrentabilität vergleichen','Folie 53','<p>Der Preis bleibt bei 10,00 € pro Stück. Die ersten 1.000 Stück kosten jeweils 8,00 €. Nur die zusätzlichen Stücke kosten jeweils 9,00 €.</p>'+tabs('Produktion',[1000,1500].map(n=>{
+    const sales=n*10,cost=1000*8+(n-1000)*9,profit=sales-cost;
+    return [fmt(n,0)+' Stück','<p>Umsatz '+fmt(sales,0)+' €<br>Kosten '+(n>1000?'1.000 × 8 € + (1.500 − 1.000) × 9 € = ':'')+fmt(cost,0)+' €<br>Gewinn <strong>'+fmt(profit,0)+' €</strong><br>Gewinn ÷ Umsatz × 100 ≈ <strong>'+fmt(profit/sales*100)+' %</strong></p>']
+  }))+'<p>Der Gewinn nimmt zu. Die Umsatzrentabilität sinkt, weil von jedem zusätzlich verkauften Stück weniger Gewinn übrig bleibt.</p>')
+}
+function glass(){
+  return calc('Sonora Desert (OHG) · Glasartikel vergleichen','den Folien 55–56','<p>Die Woche hat 40 Arbeitsstunden an 5 Tagen. Der Vergleich nutzt nur die angegebenen Löhne und Verkaufspreise.</p>'+tabs('Abteilung',[['Kugeln',30,20,22],['Mobiles',36,18,29],['Vasen',40,12,70]].map(([item,wage,units,price])=>[item,'<p>'+units+' Stück am Tag · '+wage+' € Stundenlohn · '+price+' € je Stück</p><p>Arbeitsproduktivität<br>'+units+' ÷ (40 ÷ 5) = <strong>'+fmt(units/8)+' Stück je Stunde</strong></p><p>Verkaufswert im Verhältnis zum Lohn<br>('+units+' × '+price+') ÷ (8 × '+wage+') ≈ <strong>'+fmt(units*price/(8*wage),3)+'</strong></p>']))+'<p>Kugeln haben die höhere Stückzahl. Vasen erfordern mehr Können und haben einen höheren Verkaufspreis. Die Stückzahl allein entscheidet die Frage nach einer Versetzung nicht.</p>')
+}
+function abc(){
+  const data=[[9,38570],[4,17430],[7,4300],[10,3280],[6,2920],[3,1235],[5,840],[1,700],[2,550],[8,175]];
+  let total=0;
+  return calc('ABC-Analyse · Materialdaten auswerten','den Folien 100–102','<p>Die Tabelle der Aufgabe ordnet die Materialien nach Verbrauchswert. Zusammen sind es 70.000 €. Hier gilt die Aufteilung aus der Grafik auf Folie 101.</p>'+table(['Material','Verbrauch','Anteil bis hier','Gruppe'],data.map(([i,v])=>{total+=v;return ['X'+i,fmt(v,0)+' €',fmt(total/70000*100)+' %',total<=56000?'A':total<=66500?'B':'C']}))+'<p>„Anteil bis hier“ ist der Wert aller bisherigen Zeilen geteilt durch den Gesamtwert. Die Zuordnung gilt für die gewählten Grenzen von 80 %, 15 % und 5 %.</p>')
+}
+</script>
+<script>ch(1,'Einführung','Einführung in die ÖBWL','8–15',[
+part('wirtschaften','Was bedeutet Wirtschaften?','9–11, 26–27',
+'<p><b>Wirtschaften heißt, über knappe Güter zu entscheiden.</b> Wir haben viele Bedürfnisse. Die Mittel dafür sind begrenzt. Deshalb müssen wir abwägen, wofür wir sie einsetzen. Dabei zählt der erwartete Nutzen.</p>'+
+duo(['Volkswirtschaftslehre',['Die <b>VWL</b> betrachtet die Wirtschaft als Ganzes.','Sie untersucht etwa Beschäftigung, Wachstum und Inflation.']],['Betriebswirtschaftslehre',['Die <b>BWL</b> betrachtet einen einzelnen Betrieb.','Sie fragt etwa, wie er einkauft, Güter herstellt oder Leistungen vertreibt.']])+
+'<p>Die <b>öffentliche Betriebswirtschaftslehre (ÖBWL)</b> untersucht öffentliche Betriebe und die öffentliche Verwaltung. Beschaffung, Produktion, Marketing und Logistik kommen auch in anderen Betrieben vor.</p>'+
+details('Was leistet die BWL?','<p>Sie beschreibt und erklärt, wie Betriebe wirtschaften. Sie untersucht Probleme und hilft bei Entscheidungen. Dazu nutzt sie Mathematik und Statistik, Psychologie und Arbeitswissenschaften sowie Informatik.</p>')),
+part('luecke','Warum muss sich die Verwaltung verändern?','12–13',
+'<p>Die Verwaltung erhält mehr Aufgaben. Zugleich hat sie weniger Spielraum bei Geld, Recht und Personal. Das schafft eine <b>Modernisierungs- und Leistungslücke</b>. Die Aufgaben wachsen stärker als die Möglichkeiten, sie zu erfüllen.</p><p>Bürger und Unternehmen erwarten persönlichen Service, wenig Aufwand beim Kontakt und einen verantwortungsvollen Umgang mit Steuern. Neue Technik soll helfen. Im Mittelpunkt stehen Effizienz, Produktivität und die Qualität des Service.</p>'),
+part('npm','New Public Management','14–15',
+'<p>Das <b>Neue Steuerungsmodell</b> nutzt Ansätze aus der Privatwirtschaft, um die Verwaltung zu modernisieren.</p>'+
+entries([['Dienstleistungsorientierung','Die Verwaltung richtet sich an ihren Kunden aus. Sie achtet auf Qualität und darauf, wie sie Wissen nutzt.'],['Führungsorientierung','Sie stimmt Abläufe aufeinander ab. <b>Dezentralisierung</b> verteilt Verantwortung und Budgets auf einzelne Bereiche. <b>Kontraktmanagement</b> steuert über Vereinbarungen.'],['Wettbewerbsorientierung','Die Verwaltung orientiert sich am Markt und vergleicht Leistungen. Diesen Vergleich nennt man <b>Benchmarking</b>.'],['Controllingorientierung','Betriebswirtschaftliche Instrumente helfen beim Steuern. Dazu gehören die Kosten- und Leistungsrechnung (KLR) und die doppelte Buchführung.']])+
+say('Wie erkläre ich New Public Management?','Die Verwaltung übernimmt Methoden aus der Privatwirtschaft. Sie verteilt Verantwortung auf einzelne Bereiche und vergleicht Leistungen. So will sie mit den verfügbaren Mitteln einen besseren Service bieten.'))
+]);
+ch(2,'Grundbegriffe','Grundbegriffe der BWL','16–56',[
+part('grundbegriffe','Warum wirtschaften wir?','10, 16–18, 26–27, 29',
+'<p>Ein <b>Bedürfnis</b> ist ein Wunsch, etwa Hunger oder Durst zu stillen. Bedürfnisse sind unbegrenzt. Güter und Mittel sind knapp. Wir müssen entscheiden, wofür wir sie einsetzen. Dabei vergleichen wir den erwarteten Nutzen.</p>'+
+formula('Nachfrage','Bedarf + Kaufkraft')+
+'<p>Ein konkreter Bedarf wird zur Nachfrage, wenn auch das Geld dafür da ist. <b>Haushalte</b> verbrauchen Güter. <b>Betriebe</b> stellen sie her. Beide sind Wirtschaftseinheiten und beeinflussen sich gegenseitig.</p>'+
+say('Welche Rollen hat der Staat?','Er ist Konsument, wenn er Papier oder Software nutzt. Er produziert auch Dienstleistungen, etwa die Müllentsorgung.')),
+part('markt','Preis-Mengen-Diagramm','18–19, 165',
+'<p>Auf einem <b>Markt</b> treffen Angebot und Nachfrage aufeinander. Ihr Verhältnis bestimmt den Preis. Das ist der <b>Markt- oder Preismechanismus</b>.</p><p>Wähle einen Preis. Lies dann auf derselben Höhe die angebotene und die nachgefragte Menge ab.</p>'+market()+
+details('So zeichnest du das Diagramm','<ol><li>Zeichne den Preis in Euro senkrecht und die Menge in kg waagerecht ein.</li><li>Zeichne das <b>Angebot</b> von links unten nach rechts oben. Zeichne die <b>Nachfrage</b> von links oben nach rechts unten.</li><li>Markiere den Schnittpunkt G. Lies den Preis links ab.</li><li>Ziehe oberhalb und unterhalb von G je eine waagerechte Linie. Vergleiche die Mengen an den Schnittpunkten mit beiden Kurven.</li></ol>')+
+sketch()+say('Was passiert oberhalb und unterhalb von G?','Oberhalb des Gleichgewichtspreises ist das Angebot größer als die Nachfrage. Unterhalb ist die Nachfrage größer als das Angebot. In G stimmen die Mengen überein.')+
+'<p>Die '+jump(5,'preis','Preisabsatzfunktion')+' zeigt dagegen nur den Zusammenhang zwischen Preis und möglicher Verkaufsmenge.</p>'),
+part('maslow','Bedürfnispyramide nach Maslow','26–30',
+'<p>Die Pyramide ordnet Bedürfnisse in Ebenen. Lies sie von unten nach oben. Tippe auf eine Stufe, um ihre Bedeutung zu sehen.</p>'+pyramid()+
+'<h3>Welche Güter erfüllen Bedürfnisse?</h3><p>Güter sind Waren oder Dienstleistungen. <b>Freie Güter</b> wie Luft und Niederschlag stehen unbeschränkt und kostenlos zur Verfügung. <b>Wirtschaftsgüter</b> wie Autos oder Beratung sind knapp und kosten Geld.</p>'+
+details('Güterarten unterscheiden',entries([['Materielle Güter','Sachgüter kann man anfassen. Zu ihnen gehören Konsumgüter und Investitionsgüter. Investitionsgüter wie eine Laboreinrichtung dienen der Herstellung neuer Güter.'],['Konsumgüter','Verbrauchsgüter wie Medikamente sind nach dem Gebrauch verbraucht. Gebrauchsgüter wie Staubsauger nutzt man länger.'],['Immaterielle Güter','Dazu zählen Dienstleistungen wie Beratung und Rechte wie Patente.']]))),
+part('betriebe','Betriebe und Wirtschaftssektoren','20–25',
+'<p>Ein <b>Betrieb</b> ist eine planvoll organisierte Wirtschaftseinheit. Er verbindet Produktionsfaktoren, um Güter für andere zu erstellen. Er muss wirtschaftlich arbeiten und zahlungsfähig bleiben.</p><p>Ein <b>Unternehmen</b> ist ein eigenständiger, gewinnorientierter Betrieb. Es setzt sich eigene Ziele (Autonomieprinzip), strebt unter Beachtung des Risikos Gewinn an (erwerbswirtschaftliches Prinzip) und nutzt private Produktionsmittel (Prinzip des Privateigentums).</p>'+
+entries([['Primärer Sektor','Gewinnung aus der Natur, etwa Landwirtschaft, Fischerei und Bergbau.'],['Sekundärer Sektor','Weiterverarbeitung, etwa in der Industrie. Sie braucht Material und Kapital.'],['Tertiärer Sektor','Dienstleistungen, etwa Handel, Banken, Versicherungen, Krankenhäuser und Verwaltung. Sie brauchen viel Personal.']])+
+details('Wirtschaftsordnung und Betriebsarten','<p>Die <b>soziale Marktwirtschaft</b> verbindet wirtschaftliche Freiheit mit sozialen Sicherungen für wirtschaftlich Schwache. Die Folie nennt freie Marktwirtschaft und zentrale Planwirtschaft als Reinformen.</p><p>Nach der Leistung unterscheidet man Sachleistungs-, Handels- und Dienstleistungsbetriebe. Eine andere Einteilung richtet sich nach der Rechtsform.</p>')),
+part('prinzip','Minimum- und Maximumprinzip','31–34',
+'<p>Das <b>ökonomische Prinzip</b> fragt, wie gut Mitteleinsatz und Ergebnis zusammenpassen. Kläre zuerst, was feststeht.</p>'+
+duo(['Minimumprinzip','<p><b>Das Ziel steht fest.</b> Erreiche dieses Ziel mit möglichst wenig Mitteln.</p>'],['Maximumprinzip','<p><b>Die Mittel stehen fest.</b> Erziele damit das größtmögliche Ergebnis.</p>'])+
+'<p>Beim <b>Effizienzprinzip</b> soll das Verhältnis aus Ergebnis und Einsatz möglichst günstig sein. Das <b>Ergiebigkeitsprinzip</b> verlangt, mit knappen Mitteln die gesetzten Ziele möglichst gut zu erreichen.</p>'+
+'<h3>Die Außenstellen der Behörde</h3><p>Alle Anträge sind gleich schwierig. Ausbildung, Besoldung und Hilfsmittel sind gleich. Nur die Arbeitsorganisation unterscheidet sich.</p>'+
+table(['Außenstelle','Mitarbeiter','Anträge pro Jahr'],[['A','4','2.000'],['B','5','2.000'],['C','5','2.100']])+
+calc('Anträge je Mitarbeiter vergleichen','Folie 34',tabs('Außenstelle',[['A',2000,4],['B',2000,5],['C',2100,5]].map(([l,x,y])=>['Außenstelle '+l,fmt(x,0)+' ÷ '+y+' = <b>'+x/y+' Anträge je Mitarbeiter und Jahr</b>']))+'<p>Bei A und C unterscheiden sich Einsatz und Ergebnis. Die Anträge je Mitarbeiter machen die beiden vergleichbar.</p>')),
+part('kennzahlen','Produktivität und Wirtschaftlichkeit','35, 48–51, 54–56, 165',
+'<p>Eine <b>Kennzahl</b> fasst Informationen zusammen. Kläre, welche Frage die Zahl beantworten soll. Bei der Produktivität zählen Mengen. Bei der Wirtschaftlichkeit zählen Werte.</p>'+
+formula('Produktivität','Ausbringungsmenge ÷ Einsatzmenge')+'<p>Wie viel kommt für die eingesetzte Menge heraus? Die <b>Arbeitsproduktivität</b> kann man in ausgewerteten Fragebogen je Arbeitsstunde angeben. Die Maschinenproduktivität misst Stück je Maschinenstunde. Die Menge allein sagt nichts über die Qualität.</p>'+
+formula('Wirtschaftlichkeit','Ertrag ÷ Aufwand')+formula('Im Betriebsprozess','Leistung ÷ Kosten')+
+'<p>Wie hoch ist der Wert des Ergebnisses im Verhältnis zum Wert des Einsatzes im selben Zeitraum? Die Tabelle bewertet ein Verhältnis über 1 als wirtschaftlich und unter 1 als unwirtschaftlich. In der Kostenrechnung vergleicht man auch Soll-Kosten und Ist-Kosten.</p>'+
+say('Was ist der Unterschied zwischen Produktivität und Wirtschaftlichkeit?','Produktivität vergleicht Mengen, etwa Stück je Stunde. Wirtschaftlichkeit vergleicht Werte, etwa Leistung und Kosten. Eine hohe Stückzahl allein sagt mir daher noch nicht, ob sich der Einsatz wirtschaftlich lohnt.')+
+vases()+glass()+
+details('Effektivität und Effizienz','<p><b>Effektivität</b> heißt, die richtigen Dinge zu tun. Sie fragt, ob wir das Ziel erreichen. <b>Effizienz</b> heißt, die Dinge richtig zu tun. Sie bewertet, wie gut wir die Mittel dafür einsetzen.</p>')+
+details('Wie ist eine Kennzahl aufgebaut?','<p>Die <b>Granularität</b> beschreibt, wie fein die Daten gegliedert sind. Die <b>Berechnungsvorschrift</b> legt fest, wie man sie verrechnet oder zusammenfasst. Der <b>Summationstyp</b> bestimmt, was man addieren darf.</p>'+entries([['FLOW','Mengen wie die tägliche Bestellmenge darf man summieren.'],['STOCK','Bestände wie den Lagerbestand darf man nicht über verschiedene Zeitpunkte addieren.'],['VALUE-PER-UNIT','Einzelwerte wie Steuersätze oder Wechselkurse darf man nicht summieren. Die Folie nennt Minimum, Maximum und Durchschnitt.']]))),
+part('rendite','Rentabilität und Rendite','52–53, 120, 132, 165',
+'<p>Die <b>Rentabilität</b> setzt den Erfolg ins Verhältnis zu einer anderen Größe. Die <b>Rendite</b> zeigt hier, wie viel Erfolg das eingesetzte Kapital bringt. Bei einer Investition erwartest du künftig Einnahmen, die nach Abzug der Ausgaben übrig bleiben.</p>'+
+say('Warum investieren Sie?','Ich möchte eine Rendite auf mein Eigenkapital erzielen. Dafür vergleiche ich den Gewinn mit meinem eingesetzten Eigenkapital. So erkenne ich, wie viel Gewinn dieses Kapital bringt. Ich muss auch das Risiko eines Verlusts beachten.')+
+tabs('Bezugsgröße',[['Eigenkapital',formula('Eigenkapitalrentabilität','Gewinn ÷ Eigenkapital × 100')+'Wie viel Gewinn bringt das Kapital der Eigentümer?'],['Gesamtkapital',formula('Gesamtkapitalrentabilität','(Gewinn + Fremdkapitalzinsen) ÷ Gesamtkapital × 100')+'Wie ertragreich ist das gesamte Kapital? Zum Gewinn kommen die Zinsen für das Fremdkapital hinzu.'],['Umsatz',formula('Umsatzrentabilität','Gewinn ÷ Umsatz × 100')+'Wie viel vom Umsatz bleibt als Gewinn?']])+revenue()),
+part('kosten','Kosten, Erfolg und Gewinnschwelle','36–47',
+'<p><b>Kosten</b> sind der in Geld bewertete Verbrauch von Mitteln für eine Leistung. Man kann sie nach Ursache, Menge und Bezugsgröße unterscheiden.</p>'+
+entries([['Einzelkosten und Gemeinkosten','Materialverbrauch lässt sich einer Leistung direkt zuordnen. Gemeinkosten wie eine Gebäudeversicherung verteilt man indirekt, etwa über Kostenstellen.'],['Fixkosten','Sie bleiben bei anderer Produktionsmenge gleich, etwa die Miete. Sprungfixe Kosten bleiben nur in einem Bereich gleich. Eine zweite Fertigungslinie lässt sie auf eine höhere Stufe steigen.'],['Variable Kosten','Sie hängen von der produzierten Menge ab, etwa Rohstoffe und Maschinenstrom. Sie können gleichmäßig (proportional), stärker (progressiv) oder schwächer (degressiv) steigen oder sinken (regressiv).'],['Gesamtkosten und Stückkosten','Gesamtkosten betreffen einen Zeitraum. Stückkosten beziehen sich auf eine Leistungseinheit.']])+
+details('Ausgaben, Aufwand und Kosten','<p>Eine <b>Ausgabe</b> verringert das Geldvermögen. <b>Aufwand</b> ist der Werteverzehr in einer Periode. <b>Kosten</b> beziehen sich auf die Leistung.</p><p>Der Einkauf fürs Lager und der spätere Verbrauch können zeitlich auseinanderfallen. Eine Spende ist neutraler Aufwand. Kalkulatorische Zinsen sind Zusatzkosten.</p>')+
+formula('Erfolg','Ertrag − Aufwand')+'<p>Ein positiver Erfolg ist Gewinn, ein negativer Erfolg Verlust. Die <b>Gewinn- und Verlustrechnung (GuV)</b> weist den Erfolg aus.</p>'+
+formula('Break-even-Menge','Fixkosten ÷ (Verkaufspreis − variable Stückkosten)')+'<p>An der <b>Gewinnschwelle</b> decken die Erlöse genau die Kosten. Der Verkaufspreis abzüglich der variablen Stückkosten zeigt, wie viel je Stück für die Fixkosten bleibt.</p>')
+]);
+ch(3,'Wirtschaftlichkeit','Wirtschaftlichkeit in Behörden','57–66',[
+part('gebot','Warum wirtschaften Behörden?','10, 26–27, 32, 57–59',
+'<p>Auch Behörden setzen knappe Güter ein. Sie müssen ihre Aufgaben dauerhaft erfüllen. Deshalb sollen sie die verfügbaren Mittel sparsam und wirtschaftlich einsetzen.</p>'+
+duo(['Minimumprinzip','Die Aufgabe steht fest. Setze dafür möglichst wenig Mittel ein.'],['Maximumprinzip','Die Mittel stehen fest. Erreiche damit das bestmögliche Ergebnis.'])+
+'<p>Die Grundlagen findest du in Kapitel 2. '+jump(2,'grundbegriffe','Wirtschaften')+' · '+jump(2,'prinzip','Ökonomische Prinzipien')+' · '+jump(2,'markt','Preis-Mengen-Diagramm')+' · '+jump(2,'maslow','Maslow')+' · '+jump(2,'kennzahlen','Kennzahlen')+'</p>'+
+details('Rechtsgrundlagen nach den Folien',entries([['Art. 14 Abs. 2 GG','Eigentum verpflichtet und soll der Allgemeinheit dienen. Die Folie leitet daraus einen wirtschaftlichen Umgang mit Steuern ab.'],['Art. 114 Abs. 2 GG','Der Bundesrechnungshof prüft unter anderem die Wirtschaftlichkeit und Ordnungsmäßigkeit der Haushaltsführung.'],['§ 6 Abs. 1 HGrG und § 7 BHO','Haushaltsgrundsätzegesetz und Bundeshaushaltsordnung verlangen Wirtschaftlichkeit und Sparsamkeit. Die Folie nennt auch Nutzen-Kosten-Untersuchungen bei geeigneten Maßnahmen von erheblicher finanzieller Bedeutung.'],['§ 75 GO NRW','Die Gemeindeordnung verbindet die dauerhafte Aufgabenerfüllung mit einer sparsamen und wirtschaftlichen Haushaltsführung.']]))+
+say('Was begrenzt das Sparen einer Behörde?','Die Behörde soll die Ausgaben niedrig halten. Sie muss ihre Aufgaben aber weiter erfüllen können. Deshalb prüfe ich immer auch, ob das Ziel erreicht wird.')),
+part('ziele','Sachziele und Formalziele','60–62',
+'<p>Ein Ziel beschreibt einen Zustand, den man erreichen will. <b>Oberziele</b> setzen den Rahmen. <b>Unterziele</b> machen ihn genauer. Die Ziele sollen messbar sein.</p>'+
+entries([['Sachziel · Was?','Was soll die Stelle leisten? Es geht um die Aufgabe selbst. Gesetze oder Beschlüsse des Stadtrats können sie vorgeben. Die Folie nennt die Verringerung der Krankenhausbetten um 150 von 2004 bis 2007.'],['Formalziel · Wie?','Wie soll die Stelle die Aufgabe erfüllen? Dazu gehören Wirtschaftlichkeit, Bürgerorientierung, Kundenzufriedenheit und Umweltverträglichkeit.']])),
+part('beziehungen','Wie hängen Ziele zusammen?','63–66',
+tabs('Zielbeziehung',[
+['Zielkonflikt','<b>Zielkonkurrenz.</b> Ein Ziel erschwert das andere. Die Folie nennt Bürgernähe und Sparsamkeit.'],
+['Zielkonkordanz','<b>Komplementäre Ziele.</b> Ein Ziel hilft dem anderen. Bürgernähe fördert die Kundenzufriedenheit.'],
+['Zielneutralität','<b>Zielindifferenz.</b> Die Ziele beeinflussen einander nicht. Die Folie nennt die Erschließung eines Gewerbegebietes und Mitarbeiterfreundlichkeit.']])+
+'<p><b>Unternehmen</b> wollen ihren Bestand sichern und ausbauen. Sie verkaufen Güter und streben Gewinn an. Rentabilität, Finanzen, Markt, Mitarbeiter, Macht und Ansehen können Ziele sein.</p><p><b>Öffentliche Betriebe und Verwaltungsbetriebe</b> orientieren sich am Gemeinwohl. Die Folien nennen Versorgung, soziale Ziele, Wettbewerb und Mitarbeiter.</p>')
+]);
+ch(4,'Leistungserstellung','Betriebliche Leistungserstellung','67–72',[
+part('leistung','Vom Input zum Output','67–68, 103',
+'<p>Ein Betrieb setzt Mittel ein, verbindet sie und erstellt damit Güter oder Dienstleistungen. Diesen Vorgang nennt man <b>Transformation</b>.</p>'+
+tabs('Leistungsprozess',[['Input','Die eingesetzten Mittel heißen <b>Produktionsfaktoren</b>. Man nennt sie auch Einsatzfaktoren.'],['Transformation','Die <b>Produktion</b> verbindet die Faktoren gezielt miteinander.'],['Output','Die fertige Leistung ist das Ergebnis. Sie kann ein Sachgut oder eine Dienstleistung sein.']])+
+formula('Wertschöpfung','Wert des Outputs − Wert des Inputs')+'<p>Der Betrieb will einen Mehrwert erzeugen. Dazu vergleicht er den Wert der hergestellten Leistungen mit dem Wert der eingesetzten Mittel.</p>'),
+part('faktoren','Produktionsfaktoren nach Gutenberg','69–71',
+'<p>Die <b>Elementarfaktoren</b> wirken direkt bei der Leistung mit. Der <b>dispositive Faktor</b> steuert, wie sie zusammenwirken.</p>'+
+entries([['Arbeit','Menschen führen die Arbeit aus. Die Tabelle nennt etwa Ingenieure und Konstrukteure.'],['Betriebsmittel','Dazu gehören Maschinen, Grundstücke, Gebäude und Werkzeuge.'],['Werkstoffe','Rohstoffe sind das Grundmaterial, etwa Holz für Papier. Hilfsstoffe werden ergänzend eingesetzt, etwa Leim für Bücher. Betriebsstoffe ermöglichen die Arbeit, etwa Strom.'],['Dispositiver Faktor','Die Betriebsleitung plant, organisiert und kontrolliert den Einsatz der anderen Faktoren. Sie beeinflusst Qualität und Effizienz.'],['Externer Faktor','Vor allem bei Dienstleistungen wirkt der Kunde selbst an der Leistung mit.']])+
+details('Was ist mit Know-how gemeint?','<p>Die Tabelle auf Seite 70 führt neben Arbeit, Betriebsmitteln und Werkstoffen das <b>Know-how</b> auf. Damit sind Wissen und Fertigkeiten gemeint. Die Tabelle nennt Fachwissen, Erfahrung, Patente und Rezepturen.</p>')),
+part('leitung','Entscheidungen der Betriebsleitung','69–72',
+duo(['Originäre Entscheidungen','Die Leitung bestimmt die grundsätzliche Richtung. Dazu gehören die Unternehmenspolitik, die Abstimmung der Bereiche und Grundsätze der Personalpolitik.'],['Derivative Entscheidungen','Sie leiten sich aus den Grundsatzentscheidungen ab. Dazu gehören Planung, Organisation und Kontrolle.'])+
+say('Was leistet der dispositive Faktor?','Die Betriebsleitung entscheidet, wie sie Arbeit, Betriebsmittel und Werkstoffe einsetzt. Sie bereitet Entscheidungen vor und steuert den Ablauf. So beeinflusst sie die Qualität und die Effizienz.'))
+]);
+</script>
+<script>ch(5,'Grundfunktionen','Betriebliche Grundfunktionen','73–139',[
+part('beschaffung','Beschaffung in der Verwaltung','73–77, 80, 88, 165',
+'<p><b>Beschaffung</b> heißt, von anderen hergestellte Güter rechtzeitig für den eigenen Betrieb bereitzustellen. Die richtige Menge muss in passender Qualität zur richtigen Zeit am richtigen Ort sein.</p>'+
+say('Warum gibt es Regeln für die öffentliche Beschaffung?','Die öffentliche Hand kauft viel ein und hat dadurch große Verhandlungsmacht. Ihre Aufträge können Wachstum und Beschäftigung beeinflussen. Sie muss mit den Haushaltsmitteln sparsam umgehen. Wettbewerb soll helfen, das wirtschaftlichste Angebot zu finden. Dabei zählen Gleichbehandlung und Transparenz.')+
+entries([['Lieferfähigkeit und Flexibilität','Der Betrieb muss weiterarbeiten können, auch wenn Nachfrage oder Qualitätsanforderungen schwanken.'],['Qualität und Wirtschaftlichkeit','Die Qualität des eingekauften Materials beeinflusst das Endprodukt. Bei gleicher Anforderung sollen die Kosten möglichst gering sein. Ein Mengenrabatt kann höhere Lagerkosten mit sich bringen.'],['Liquidität','Der Betrieb muss seine Zahlungen weiterhin leisten können. Die Verwaltung ist an den Haushaltsplan gebunden.']])+
+details('Was wird beschafft?','<p>Die Personalwirtschaft beschafft Personal, die Finanzwirtschaft Geld und die Materialwirtschaft Werkstoffe. Bei Investitionsgütern wie Gebäuden und Maschinen geht es um eine langfristige Entscheidung. Der Betrieb prüft ihre Wirtschaftlichkeit.</p>')+
+details('Wie hängen die Grundfunktionen zusammen?','<p>Die Beschaffung stellt die Faktoren bereit. Die Lagerung hält sie vor. Die Produktion verbindet sie. Der Absatz gibt die Leistung an Dritte ab. Die Finanzierung stellt die nötigen Mittel bereit.</p><p><b>Management</b> leitet alle Bereiche. Die Folie bezeichnet es als Querschnittsfunktion und zählt es deshalb nicht als weitere Grundfunktion.</p>')),
+part('vergabe','Ausschreibung und Vergabe','78–89',
+'<p>Eine <b>Ausschreibung</b> fordert Unternehmen auf, Angebote abzugeben. Bei der Vergabe zählen die Art der Leistung und der geschätzte Auftragswert. Der <b>Schwellenwert</b> ist die Grenze für eine europaweite Ausschreibung.</p>'+
+note('Für das Fachgespräch gelten hier die Angaben der Folien. Die Werte auf Folie 79 sind Nettowerte mit Stand 1. Januar 2026.')+
+details('EU-Schwellenwerte aus Folie 79',table(['Art des Auftrags','Schwellenwert netto'],[
+['Lieferungen und Dienstleistungen für oberste und obere Bundesbehörden','140.000 €'],['Lieferungen und Dienstleistungen für öffentliche Auftraggeber','216.000 €'],['Verteidigung und Sicherheit oder Sektorenauftraggeber, jeweils Lieferungen und Dienstleistungen','432.000 €'],['Soziale und andere besondere Dienstleistungen für öffentliche Auftraggeber','750.000 €'],['Dieselben Leistungen für Sektorenauftraggeber','1.000.000 €'],['Bauaufträge oder Konzessionen','5.404.000 €']]))+
+'<h3>Wer darf ein Angebot abgeben?</h3>'+
+tabs('Verfahrensart',[
+['Öffentlich','<p><b>Öffentliche Ausschreibung.</b> Der Bieterkreis ist offen. Möglichst viele Unternehmen sollen Angebote abgeben. Zum offenen Verfahren gehören eine genaue Leistungsbeschreibung, Erwartungen an die Bieter, Abgabetermin und Formvorgaben.</p>'],
+['Beschränkt','<p><b>Beschränkte Ausschreibung.</b> Nur ausgewählte Unternehmen geben Angebote ab. Mit Teilnahmewettbewerb prüft der Auftraggeber vorher die Eignung der Bewerber. Ohne diesen Wettbewerb nennt die Folie zu § 11 UVgO mindestens drei geeignete Unternehmen und besondere Voraussetzungen. Die Auswahl muss gut begründet sein.</p>'],
+['Verhandlung','<p><b>Verhandlungsvergabe.</b> Der Auftraggeber verhandelt mit ausgewählten Unternehmen. Bei Liefer- und Dienstleistungen ist das laut § 12 UVgO mit oder ohne Teilnahmewettbewerb möglich, wenn die Voraussetzungen vorliegen. Für Bauleistungen sprechen die Folien von freihändiger Vergabe.</p>'],
+['Direkt','<p><b>Direktauftrag.</b> Der Auftraggeber beschafft ohne förmliches Vergabeverfahren. Er muss wirtschaftlich und sparsam handeln und soll zwischen Unternehmen wechseln. Die Folien nennen je nach Bereich unterschiedliche Grenzen.</p>']])+
+details('Welche Regeln nennen die Folien?','<p>Das <b>GWB</b> ist das Gesetz gegen Wettbewerbsbeschränkungen. Es setzt EU-Vergaberichtlinien um. Die <b>VgV</b> ist die Vergabeverordnung. Sie regelt den Ablauf. Unterhalb der Schwellen nennt die Vorlesung das Haushaltsrecht und die <b>UVgO</b>, die Unterschwellenvergabeordnung. Bei Bauleistungen nennt sie die <b>VOB/A</b>, Teil A der Vergabe- und Vertragsordnung für Bauleistungen.</p><p>Besondere Bereiche haben eigene Regeln für Verkehr, Wasser und Energie (SektVO), Verteidigung und Sicherheit (VSVgV) sowie Konzessionen (KonzVgV). Die Folie nennt auch Tariftreueregelungen.</p><p><b>Kommunen in NRW.</b> Folien 80 und 88 verweisen auf § 75a GO und den Wegfall der landesrechtlichen kommunalen Wertgrenzen ab 1. Januar 2026. Wirtschaftlichkeit, Effizienz, Sparsamkeit, Gleichbehandlung und Transparenz bleiben wichtig. Kommunen können per Satzung strengere Anforderungen festlegen.</p>')+
+details('Bauleistungen · nationale und europäische Begriffe',table(['National','EU-weit'],[['Öffentliche Ausschreibung','Offenes Verfahren'],['Beschränkte Ausschreibung','Nicht-offenes Verfahren'],['Freihändige Vergabe','Verhandlungsverfahren']])+'<p>Die Folien nennen für die Veröffentlichung überregionale Zeitungen, Amtsblätter und das Internet.</p>')+
+'<h3>Der Auftrag für die Datenbankanwendung</h3><p>Die Stadt schätzt die Programmierung auf 300.000 €. Für eine gewöhnliche Dienstleistung eines öffentlichen Auftraggebers nennt die Folie 216.000 € netto. Der Fall liegt über dieser Schwelle. Die EU-Ebene ist damit der zentrale Punkt. Die Aufgabe legt kein einziges Verfahren als einzig mögliche Lösung fest.</p>'),
+part('lager','Lagerung und Bestellverfahren','90–98',
+'<p>Die <b>Lagerung</b> gleicht Unterschiede zwischen Beschaffung und Bedarf aus. Sie überbrückt Zeit und hält die richtige Menge bereit. So können Produktion und Geschäft weiterlaufen.</p>'+
+entries([['Auftragsgesteuert','Ein Auftrag löst die Planung für einen einzelnen oder einen gebündelten Bedarf aus.'],['Plangesteuert','Der Betrieb plant mit früherem Verbrauch, bekannten Aufträgen und geschätztem Bedarf. Er passt die Planung regelmäßig an und stimmt Absatz, Produktion und Einkauf aufeinander ab.'],['Verbrauchsgesteuert','Der erfasste Lagerbestand bestimmt, wann bestellt wird. Dafür muss jede Bestandsänderung stimmen.']])+
+'<h3>Zeit oder Menge als Auslöser?</h3>'+
+tabs('Bestellverfahren',[
+['Bestellrhythmus','<p>In festen Zeitabständen prüft der Betrieb den Bestand oder bestellt nach. Das erleichtert die systematische Erfassung. Laut Tabelle braucht er höhere Mindestbestände.</p>'],
+['Bestellpunkt','<p>Bei jedem Lagerabgang prüft der Betrieb den Bestand. Er bestellt, sobald der <b>Meldebestand</b> erreicht ist. Die Lieferung soll eintreffen, wenn der Sicherheitsbestand erreicht ist. Die Tabelle nennt geringere Mindestbestände, aber keine Sammelbestellung.</p>']])+
+formula('Meldebestand','Sicherheitsbestand + Verbrauch je Periode × Beschaffungszeit in Perioden')+
+'<p>Der <b>Sicherheitsbestand</b> ist die Reserve. Andere Namen sind Mindestbestand und eiserner Bestand. Der Meldebestand berücksichtigt zusätzlich den Verbrauch, bis die Lieferung kommt.</p>'+
+details('Was ist bei Informationen anders?','<p>Für Akten gelten Aktenplan und Aktenordnung. Die Registratur verwaltet die Akten. Elektronische Akten und Dokumentenmanagementsysteme sollen die Bearbeitung schneller und günstiger machen.</p>')),
+part('abc','ABC-Analyse','99–102',
+'<p>Die <b>ABC-Analyse</b> sortiert Materialien danach, welchen Anteil sie am Gesamtwert haben. So wird sichtbar, bei welchen Gütern sich eine genaue Planung besonders lohnt. Laut Folie machen oft 10 bis 20 % der Positionen bereits 70 bis 80 % des Wertes aus.</p>'+
+tabs('Grenzen der ABC-Analyse',[
+['Grafik auf Folie 101','<b>A-Güter</b> machen 80 % des Wertes aus, <b>B-Güter</b> weitere 15 % und <b>C-Güter</b> die restlichen 5 %.'],
+['Weitere Einteilung','Folie 100 nennt auch 70 % für A, rund 20 % für B und 10 % für C. Die Grenzen sind nicht einheitlich.']])+
+abc()+note('Die Folie erwähnt auch die XYZ-Analyse. Sie erläutert das Verfahren nicht näher.')),
+part('produktion','Produktion in der Verwaltung','73–74, 103–105',
+'<p>Bei der <b>Produktion</b> verbindet der Betrieb seine Produktionsfaktoren gezielt. Die Verwaltung verarbeitet oft Informationen, um Entscheidungen zu treffen. Ihre Produkte hängen von den Aufgaben ab, die Politik und Recht vorgeben.</p><p>Bürger wirken häufig an der Leistung mit. Die Nachfrage kann schwanken. Mehrere Stellen können an einer Leistung beteiligt sein. Dienstleistungen kann man oft nicht lagern.</p>'+
+details('Wie werden aus Zielen Produkte?','<p>Die Grafik auf Folie 105 verbindet Ziele mit Aufgaben und Produkten für Bürger. Die Verwaltung organisiert dafür Geschäftsprozesse. Sie braucht Personal, Finanzen, Informationstechnik, Betriebsmittel und Räume.</p>')+
+'<p>Die '+jump(4,'faktoren','Produktionsfaktoren')+' findest du in Kapitel 4.</p>'),
+part('marketing','Absatz und Marketing','74, 106–112, 116',
+'<p><b>Absatz</b> oder <b>Vertrieb</b> umfasst alles, was dazu dient, eine fertige Leistung an Dritte abzugeben. Über den Markt kann das investierte Kapital zurückfließen. Beim <b>Verkauf</b> tauscht man Ware gegen Geld. <b>Marketing</b> umfasst auch die Maßnahmen, die direkt mit der Abgabe der Leistung zusammenhängen.</p>'+
+'<p>Der <b>Marketing-Mix</b> stimmt die vier Instrumente aufeinander ab. Die Folien nennen sie die <b>4P</b>.</p>'+
+tabs('Marketing-Mix',[
+['Product','<b>Produktpolitik.</b> Welche Leistungen gibt es und wie sind sie gestaltet?'],
+['Place','<b>Distributionspolitik.</b> Wie kommt die Leistung zur richtigen Zeit an den richtigen Ort?'],
+['Promotion','<b>Kommunikationspolitik.</b> Wie erfahren die Abnehmer, welche Leistungen es gibt und wie sie diese erhalten?'],
+['Price','<b>Preispolitik.</b> Wie wird das Entgelt festgelegt? Wie empfindlich reagieren die Nachfrager auf Preisänderungen?']])+
+'<p>Private und öffentliche Dienstleister decken den Bedarf anderer. Beide richten sich an Kunden aus. Während Unternehmen Gewinn anstreben, zählt für die Verwaltung das Gemeinwohl. Sie ist oft zur Leistung verpflichtet. Folie 74 beschreibt deshalb keine individuelle Absatzförderung in der Verwaltung.</p>'),
+part('produktpolitik','Produktpolitik und Vertriebswege','108–111',
+'<p>Die <b>Produktpolitik</b> gestaltet das gesamte Leistungsangebot eines Betriebs. Die Abbildung auf Folie 108 verbindet drei Fragen.</p>'+
+entries([['Produktgestaltung','Wie ist die einzelne Leistung gestaltet?'],['Produktsortiment','Welche Leistungen bietet der Betrieb insgesamt an?'],['Nebenleistungen','Welche Leistungen ergänzen das Angebot?']])+
+details('Distributionspolitik und Marketing-Logistik','<p>Die <b>Distributionspolitik</b> organisiert den Vertrieb und wählt die Absatzwege. Die <b>Marketing-Logistik</b> sorgt dafür, dass eine Leistung am Ort der Nachfrage verfügbar ist. Sie muss Lagerhaltung und Lagerkosten abwägen. Bei Dienstleistungen ist besonders wichtig, ob man sie überhaupt lagern kann.</p>')+
+details('Kommunikationspolitik','<p>Sie informiert über Angebot und Vertriebswege. Sie kann Meinungen, Einstellungen und Verhalten beeinflussen. Ihre Instrumente sind Verkaufsförderung, Werbung und Öffentlichkeitsarbeit.</p>')+
+say('Wie erkläre ich die Produktpolitik?','Sie legt fest, was der Betrieb anbietet. Ich unterscheide die Gestaltung der einzelnen Leistung, das gesamte Sortiment und ergänzende Nebenleistungen.')),
+part('preis','Preispolitik und Preisabsatzfunktion','112–115',
+'<p><b>Preispolitik</b> heißt auch Entgeltpolitik. Der Betrieb orientiert sich am Markt oder an seinen Kosten. Unter normalen Bedingungen gilt, je höher der Preis, desto kleiner die mögliche Absatzmenge.</p>'+price()+
+'<small>Vereinfacht nach Folie 113. Die Buchstaben stehen für die Preis- und Mengenpunkte der Grafik.</small>'+
+'<p>Die <b>Preiselastizität der Nachfrage</b> zeigt, wie stark sich die Menge bei einer Preisänderung verändert.</p>'+
+formula('e','Mengenänderung in % ÷ Preisänderung in %')+
+'<p>Nach der Einteilung auf Folie 114 bedeutet <b>e &gt; 1</b> elastisch. Die Menge ändert sich prozentual stärker, etwa bei Elektronikartikeln. <b>e &lt; 1</b> bedeutet unelastisch. Die Menge ändert sich schwächer, etwa bei Benzin.</p>'+
+details('Preisdifferenzierung','<p>Für unterschiedliche Fälle gelten unterschiedliche Preise. Die Folie unterscheidet räumlich (Inland und Ausland), zeitlich (Saison in der Touristik), sachlich (Mengenrabatt) und persönlich (Studentenrabatt).</p>')+
+'<p>Zum Zeichnen mit beiden Kurven gehst du zum '+jump(2,'markt','Preis-Mengen-Diagramm')+'.</p>'),
+part('finanzierung','Finanzierung und Investition','117–122, 132, 165',
+duo(['Finanzierung','<p><b>Woher kommen die Mittel?</b> Der Betrieb beschafft Kapital, etwa für seine Gründung oder Erweiterung. Die Passivseite der Bilanz zeigt die Mittelherkunft.</p>'],['Investition','<p><b>Wofür werden die Mittel verwendet?</b> Der Betrieb beschafft Sachvermögen, Finanzvermögen oder immaterielle Werte. Die Aktivseite zeigt die Mittelverwendung.</p>'])+
+'<p>Eine <b>Bilanz</b> stellt Vermögen (Aktiva) und Kapital (Passiva) an einem bestimmten Tag gegenüber. Die Summen beider Seiten sind gleich. Eine Investition wirkt langfristig. Der Betrieb gibt jetzt Mittel aus und erwartet künftig Nettoeinnahmen.</p>'+
+say('Warum investieren Sie?','Ich möchte eine Rendite auf mein Eigenkapital erzielen. Die Eigenkapitalrentabilität zeigt, wie hoch der Gewinn im Verhältnis zu meinem eigenen Kapital ist. Gleichzeitig trage ich ein Verlustrisiko.')+
+details('Finanzierung im engeren und weiteren Sinn','<p>Im engeren Sinn geht es um Kapitalbeschaffung, etwa Geld oder Sacheinlagen. Im weiteren Sinn geht es um die Mittel für die Erstellung und Abgabe der Leistung. Auch Kapitalerhöhung, Gründung, Zusammenschluss und Auflösung gehören dazu.</p><p>Man kann nach Herkunft, Rechtsstellung, Dauer oder Anlass unterscheiden. Die Dauer reicht von kurzfristig bis unbefristet.</p>')+
+details('Was steht in der Bilanz?','<p>Die Grafik auf Folie 119 zeigt auf der Aktivseite <b>Anlagevermögen</b> wie Sachanlagen und <b>Umlaufvermögen</b> wie Vorräte, Forderungen und Kassenbestand. Rechts stehen unter anderem Eigenkapital, Rückstellungen und Verbindlichkeiten.</p>')),
+part('kapital','Eigenkapital und Fremdkapital','121–132, 165',
+'<p>Die <b>Rechtsstellung</b> sagt, welche Rolle ein Kapitalgeber hat. Die <b>Herkunft</b> sagt, woher das Geld kommt. Das sind zwei verschiedene Fragen.</p>'+
+duo(['Eigenfinanzierung',['Eigentümer oder Gesellschafter stellen Kapital bereit.','Es dient als Haftungs- und Garantiekapital. Es bleibt langfristig im Betrieb.','Einlagen und einbehaltene Gewinne erhöhen das Eigenkapital.']],['Fremdfinanzierung',['Geldgeber wie Banken sind Gläubiger. Sie haben eine Forderung.','Sie erhalten Zinsen für das geliehene Geld.','Tilgung heißt Rückzahlung. Sie folgt vereinbarten Raten.']])+
+say('Was ist bei einer Insolvenz der Unterschied?','Als Eigentümer trage ich das Risiko, mein eingesetztes Eigenkapital zu verlieren. Als Fremdkapitalgeber bin ich Gläubiger. Ich kann meine Forderung dem Insolvenzverwalter mitteilen.')+
+'<h3>Innen- oder Außenfinanzierung?</h3>'+
+tabs('Herkunft prüfen',[
+['Gewinn einbehalten','<b>Innen- und Eigenfinanzierung.</b> Der Gewinn bleibt im Betrieb. Das heißt Selbstfinanzierung oder Gewinnthesaurierung.'],
+['Einlage','<b>Außen- und Eigenfinanzierung.</b> Ein Eigentümer bringt Geld oder Sachmittel von außen ein.'],
+['Kredit','<b>Außen- und Fremdfinanzierung.</b> Ein externer Gläubiger leiht dem Betrieb Geld.'],
+['Kapital freisetzen','<b>Innenfinanzierung.</b> Gebundene Mittel werden frei, etwa durch den Verkauf von Vermögen, das der Betrieb nicht braucht. Das heißt Rückflussfinanzierung.']])+
+details('Selbstfinanzierung und Abschreibung','<p>Bei der <b>Selbstfinanzierung</b> verzichten die Eigentümer auf die Auszahlung. Die Folie unterscheidet offene Rücklagen und stille Reserven.</p><p>Die <b>Rückflussfinanzierung</b> umfasst auch Abschreibungen und Rückstellungen. Eine Abschreibung verteilt den Wertverbrauch eines Anlageguts auf die Nutzungsdauer. Die Folie nimmt an, dass der Wertverbrauch im Preis steckt und beim Verkauf zurückfließt.</p>'+formula('Lineare Abschreibung','(Anschaffungswert − Restwert) ÷ Nutzungsdauer'))+
+details('Kredite, Leasing und Factoring',entries([
+['Kredit','Eine Bank gibt etwa ein Darlehen. Beim Lieferantenkredit darf der Käufer später zahlen. Beim Kundenkredit leistet der Kunde eine Anzahlung. Auch die öffentliche Hand vergibt Kredite.'],
+['Leasing','Der Betrieb mietet Investitionsgüter langfristig. Eigentümer bleibt das Finanzierungsinstitut. Der Betrieb vergleicht Miete und Kapitaleinsatz.'],
+['Factoring','Ein Käufer übernimmt Forderungen vor Fälligkeit und trägt das Ausfallrisiko. Er zahlt den Wert der Forderung abzüglich seiner Marge.']]))),
+part('hebel','Verschuldung und Leverage-Effekt','132–136',
+'<p>Bei Eigenkapital zählen Einfluss, Verlustrisiko und Rendite. Bei Fremdkapital zählen unter anderem Kreditwürdigkeit, Zinsen, Tilgung, Sicherheiten und Kündigungsmöglichkeiten.</p>'+
+formula('Verschuldungsgrad','Fremdkapital ÷ Eigenkapital × 100')+
+'<p>Die <b>vertikale Kapitalstrukturregel</b> auf Folie 133 empfiehlt höchstens 200 %. Sie soll Gläubiger und den kreditnehmenden Betrieb schützen.</p>'+
+'<p>Der <b>Leverage-Effekt</b> ist eine Hebelwirkung. Ist die Gesamtkapitalrentabilität höher als der Fremdkapitalzins, kann mehr Fremdkapital die Eigenkapitalrendite erhöhen. Geht die Rechnung nicht auf, droht ein Verlust.</p>'+
+calc('Immobilien · Was lässt sich bestimmen?','Folie 134','<p>Beide Immobilien haben jeweils einen Wert von 500.000 €. Auf der anderen Seite der Bilanz stehen 500.000 € Eigenkapital und 500.000 € Fremdkapital.</p>'+tabs('Angaben aus der Folie',[['Bilanzsumme','500.000 € + 500.000 € = <b>'+fmt(500000+500000,0)+' €</b> auf jeder Seite.'],['Jahreskaltmieten','25.000 € + 25.000 € = <b>'+fmt(25000*2,0)+' €</b> zusammen.']])+'<p>Die Kaltmiete ist kein ausgewiesener Gewinn. Ein Fremdkapitalzins fehlt. Eine eindeutige Eigenkapitalrendite lässt sich daraus nicht bestimmen.</p>')+
+details('Goldene Bilanzregel und Deckungsgrad','<p>Nach Folie 136 soll Eigenkapital das Anlagevermögen finanzieren. Der Deckungsgrad vergleicht die Mittel mit dem Anlagevermögen.</p>'+formula('Deckungsgrad','Eigenkapital ÷ Anlagevermögen × 100')+'<p>Die Formel auf der Folie führt zusätzlich in Klammern langfristiges Fremdkapital im Zähler auf.</p>')+
+'<p>'+jump(2,'rendite','Formeln für die Rentabilität')+'</p>'),
+part('liquiditaet','Liquidität und öffentliche Finanzierung','117–119, 137–139',
+'<p><b>Liquidität</b> bedeutet Zahlungsfähigkeit. Ein Betrieb muss den richtigen Betrag zum richtigen Zeitpunkt zahlen können. Dauerhafte Zahlungsunfähigkeit führt laut Folie zur Insolvenz.</p>'+
+formula('Liquidität 1. Grades','Zahlungsmittel ÷ kurzfristige Verbindlichkeiten × 100')+
+formula('Liquidität 2. Grades','(Zahlungsmittel + kurzfristige Forderungen) ÷ kurzfristige Verbindlichkeiten × 100')+
+'<p>Beim zweiten Grad zählen auch Zahlungen, die dem Betrieb kurzfristig zustehen. Für das <b>finanzielle Gleichgewicht</b> nennt die Folie als Ziel, dass Zahlungsmittelbestand und Zugänge zusammen größer sind als die Abgänge.</p>'+
+details('Öffentliche Verwaltung und Privatwirtschaft','<p>Die Verwaltung ist an den Haushalt gebunden. Der Bedarf steht im Vordergrund. Die Folie nennt Steuern, Abgaben, Gebühren und Beiträge. Die Kreditaufnahme ist rechtlich geregelt. Als Gegenmaßnahmen bei finanziellen Problemen nennt die Folie Kreditaufnahme und Haushaltssperre.</p><p>In der Privatwirtschaft beeinflussen Markterlöse die möglichen Ausgaben. Die Kreditwürdigkeit begrenzt die Kreditaufnahme. Rationalisierung und Kredite können helfen.</p>')+
+details('Zuordnung der Einnahmen auf Folie 139',entries([['Eigenkapital von außen','Steuereinnahmen, Zuweisungen und Zuschüsse.'],['Fremdkapital von außen','Krediteinnahmen wie Anleihen oder Obligationen.'],['Innenfinanzierung durch Vermögensumschichtung','Pachten, Mieten, Veräußerungserlöse, Gebühren und Beiträge.']])))
+]);
+</script>
+<script>ch(7,'Öffentliche Betriebe','Öffentliche Betriebe','142–163',[
+part('vergleich','Regiebetrieb und Eigenbetrieb','148–151, 153',
+'<p>Beide gehören zur Kommune und haben <b>keine eigene Rechtspersönlichkeit</b>. Die Kommune haftet für beide. Der entscheidende Unterschied ist die wirtschaftliche Selbstständigkeit.</p>'+
+duo(['Regiebetrieb',['Ein Amt oder Teil eines Amtes in der Verwaltung.','<b>Wirtschaftlich unselbstständig.</b> Es gilt der Haushaltsplan der Kommune.','Die Buchführung folgt der <b>Kameralistik</b>, also der kommunalen Haushaltsrechnung.'],'landmark'],
+['Eigenbetrieb',['Ein eigener Betrieb der Gemeinde mit eigener Werksleitung.','<b>Wirtschaftlich selbstständig.</b> Er arbeitet mit einem eigenen Wirtschaftsplan.','Er nutzt die <b>kaufmännische doppelte Buchführung</b> mit Bilanz und Gewinn- und Verlustrechnung.'],'building'])+
+say('Wie unterscheide ich die beiden im Fachgespräch?','Rechtlich gehören beide zur Kommune. Beim Regiebetrieb laufen die Finanzen über den Haushalt. Der Eigenbetrieb wirtschaftet selbstständig. Er hat einen eigenen Wirtschaftsplan und stellt einen Jahresabschluss auf. Für beide haftet die Kommune unmittelbar und unbeschränkt.')+
+details('Vermögen, Personal und politische Steuerung',entries([
+['Rechtspersönlichkeit','Wer rechtsfähig ist, kann selbst Rechte und Pflichten haben. Hier ist die Kommune der rechtliche Ansprechpartner. Sie haftet direkt und ohne Begrenzung.'],
+['Regiebetrieb','Sein Vermögen gehört rechtlich und wirtschaftlich zur Kommune. Rat und Fachausschüsse steuern ihn. Beispiele sind Büchereien, zoologische Gärten und Friedhöfe. Auch wenn er intern Abläufe selbst steuert, bleibt er an den Haushalt gebunden.'],
+['Eigenbetrieb','Das Vermögen ist <b>Sondervermögen</b>. Es gehört rechtlich zur Gemeinde, wird aber wirtschaftlich getrennt geführt. Die Kommune gibt das Stammkapital. Rat und Werksausschüsse steuern den Betrieb. Der Rat bestimmt die langfristige Richtung und entscheidet über einen möglichen Gewinn. Die Werksleitung führt den laufenden Betrieb.'],
+['Personal und Beteiligung','Bei beiden ist die Kommune Arbeitgeber. Es gelten tarifliche oder besoldungsrechtliche Regeln. Die Übersicht sieht weder eine Beteiligung Dritter noch Anteile an Dritten vor.'],
+['Steuern laut Folien 149–150','Für hoheitliche Aufgaben verneinen die Folien die dort genannte Steuerpflicht. Für den gewerblichen Eigenbetrieb bejahen sie sie. Die Folien nennen Gewerbe-, Umsatz- und Körperschaftsteuer.']]))),
+part('betriebsformen','Wer versorgt wen?','142–145',
+'<p>Vergleiche das Ziel des Betriebs, seine Einnahmen und den Anteil der öffentlichen Hand. Zur öffentlichen Hand gehören hier etwa Staat und Kommune.</p>'+
+tabs('Betriebsform',[
+['Privater Betrieb','<p><b>Ziel ist Gewinn.</b> Der Betrieb verkauft marktfähige Güter gegen Geld. Er bestimmt seine Ziele weitgehend selbst. Es besteht ein wirtschaftliches Bestandsrisiko, also ein Risiko für das Fortbestehen. Der öffentliche Anteil beträgt laut Tabelle 0 %.</p>'],
+['Öffentlicher Betrieb','<p><b>Ziel ist die gemeinwirtschaftliche Versorgung.</b> Im Mittelpunkt steht das gemeinsame Interesse. Die Leistungen lassen sich meist am Markt anbieten. Umsatz und Subventionen, also Zuschüsse, finanzieren den Betrieb. Der öffentliche Anteil liegt laut Folie bei 25 bis 100 %. Beispiele sind Theater, Feuerwehr und Krankenhäuser.</p>'],
+['Verwaltungsbetrieb','<p><b>Ziel ist die Förderung des Gemeinwohls.</b> Politik und Gesetze geben die Ziele weitgehend vor. Die Leistungen sind meist nicht marktfähig. Steuern finanzieren den Betrieb überwiegend. Auch Gebühren und Abgaben kommen vor. Der öffentliche Anteil beträgt 100 %. Beispiele sind Ministerien und Ämter.</p>']
+],1)+
+details('Leistungspflicht, Abnahmepflicht und Risiko','<p>Eine <b>Leistungspflicht</b> bindet den Betrieb. Eine <b>Abnahmepflicht</b> bindet den Empfänger. Bei öffentlichen Betrieben besteht teilweise eine Abnahmepflicht, bei Verwaltungsbetrieben überwiegend. Die Folie nennt die Schulpflicht. Beide Betriebsarten müssen ihre Leistungen meist erbringen.</p>'+note('Die Folien 143 und 144 verneinen das wirtschaftliche Bestandsrisiko. Die Vergleichstabelle auf Folie 145 nennt es bei beiden „gering“.'))),
+part('rechtsformen','Wie wählt die Kommune eine Rechtsform?','146–148',
+'<p>Die <b>Organisationshoheit</b> ist Teil der kommunalen Selbstverwaltung. Die Kommune kann gestalten, wie sie ihre Aufgaben erfüllt. Dazu gehört die Wahl der Rechtsform.</p>'+
+entries([['Öffentlich-rechtlich','Regie- und Eigenbetrieb haben keine eigene Rechtspersönlichkeit. Die Übersicht nennt als Formen mit eigener Rechtspersönlichkeit die Anstalt, den Zweckverband und die Stiftung. Bei der Anstalt unterscheidet Folie 152 genauer.'],['Privatrechtlich','Dazu zählen Einzelunternehmen, Personengesellschaften und Kapitalgesellschaften wie AG und GmbH.']])+
+details('Welche Kriterien spielen eine Rolle?','<p>Wie viel Einfluss behält die Kommune auf die Leitung? Kann ein Zusammenschluss Größenvorteile bringen (<b>Economies of Scale</b>)? Wie hoch ist die Steuerbelastung? Welche Regeln gelten für Personal und Rechnungswesen?</p><p>Weitere Fragen betreffen die Finanzierung, die Verteilung von Gewinn und Verlust und die Entscheidung zwischen Gewinnziel und Kostendeckung.</p>')),
+part('anstalt','Anstalt und Zweckverband','152–155',
+'<p>Eine <b>Anstalt</b> bündelt Personal und Sachmittel für einen bestimmten Verwaltungszweck. Ein öffentlicher Träger errichtet sie und stellt sie den Nutzern zur Verfügung.</p>'+
+note('Die Tabelle auf Folie 153 beschreibt eine rechtsfähige Anstalt. Folie 152 nennt beide Fälle. Sparkassen und Rundfunkanstalten sind dort rechtsfähig, Badeanstalten nicht rechtsfähig.')+
+details('Die rechtsfähige Anstalt im Vergleich','<p>In der Tabelle hat sie eigenes Vermögen und einen Wirtschaftsplan. Sie nutzt kaufmännische Buchführung oder Kameralistik. Rat und Verwaltungsrat steuern sie. Reicht das Anstaltsvermögen nicht aus, haftet laut Tabelle die Kommune unbeschränkt.</p>')+
+'<p>Ein <b>Zweckverband</b> ist eine Körperschaft des öffentlichen Rechts. Er übernimmt selbst eine kommunale Aufgabe. Mindestens eine Kommune gehört dazu. Der Zusammenschluss kann freiwillig oder durch die Aufsicht vorgeschrieben sein.</p>'+
+entries([['Verbandsversammlung','Die Mitglieder sind vertreten. Sie beschließen Satzungen und Haushalt, wählen den Verbandsvorsteher und entscheiden über die Auflösung.'],['Verbandsvorsteher','Er gehört zur Versammlung, führt die laufenden Geschäfte und ist für das Personal verantwortlich.'],['Finanzierung','Der Verband erhebt Gebühren und Beiträge. Reichen sie nicht, deckt eine Umlage den Fehlbetrag. Beispiele für seine Aufgaben sind Recyclinganlagen, Großkläranlagen und öffentlicher Personennahverkehr (ÖPNV).']])),
+part('gesellschaften','AG und GmbH','156–160, 165',
+'<p>Eine <b>Eigengesellschaft</b> in privater Rechtsform ist rechtlich, organisatorisch und wirtschaftlich selbstständig. Die Kommune hat als Gesellschafterin oder Aktionärin Einfluss.</p>'+
+duo(['Aktiengesellschaft (AG)',['Die Aktionäre beteiligen sich mit Aktien am Grundkapital.','<b>Vorstand</b> führt und vertritt die AG.','<b>Aufsichtsrat</b> bestellt und entlässt den Vorstand und überwacht ihn.','<b>Hauptversammlung</b> entscheidet über Satzungsänderungen und den Bilanzgewinn.']],
+['GmbH',['Gesellschaft mit beschränkter Haftung. Die Gesellschafter zahlen in das Stammkapital ein. Es gibt keine Aktien.','<b>Geschäftsführer</b> leiten das Geschäft.','Die <b>Gesellschaftsversammlung</b> hat weitreichende Befugnisse.','Einen <b>Aufsichtsrat</b> gibt es nur unter bestimmten Bedingungen.']])+
+details('Kapital, Haftung und Rechte der Aktionäre','<p>Die Folien schreiben für die AG „Grundkapital &gt; 50.000 €“ und für die GmbH „Stammkapital &gt; 25.000 €“. Das Zeichen &gt; bedeutet „größer als“. Bei beiden beschreiben die Folien die Haftung der Kapitalgeber als auf die Einlage beschränkt.</p><p>Aktionäre sind am Gewinn beteiligt. Sie dürfen auf der Hauptversammlung abstimmen und bei Kapitalerhöhungen neue Aktien beziehen. Die Hauptversammlung wählt Vertreter in den Aufsichtsrat. Die Abbildung zeigt auch die Wahl von Arbeitnehmervertretern durch die Mitarbeiter.</p>')+
+'<h3>Wie sichert die Kommune ihren Einfluss auf die AG?</h3>'+
+tabs('Kapitalanteil laut Folie 159',[
+['Mehr als 25 %','<b>Sperrminorität.</b> Die Kommune kann Änderungen der Satzung blockieren.'],
+['Mehr als 50 %','Die Kommune kann Beschlüsse herbeiführen, die die Satzung nicht ändern.'],
+['Mehr als 75 %','Die Folie nennt Satzungsänderung, Erhöhung des Grundkapitals, Abberufung von Aufsichtsratsmitgliedern und Auflösung der AG.']])+
+note('Die Notiz auf Seite 165 erwähnt auch Vereinsorgane. In den Folien fehlt dazu eine Liste.')),
+part('ppp','Public Private Partnership','161–163',
+'<p>Bei einer <b>Public Private Partnership (PPP)</b> arbeiten die öffentliche Hand und private Unternehmen langfristig zusammen. Das kann Planung, Erstellung, Finanzierung, Betrieb und Verwertung umfassen.</p>'+
+tabs('Modelle',[
+['Betreibermodell','<p>In der Abbildung gehört der Betreiber zu 100 % dem Privatunternehmen. Die Bank gibt dem Betreiber einen Kredit. Die Kommune übernimmt eine Kreditbürgschaft und zahlt im Beispiel ein Reinigungsentgelt.</p>'],
+['Kooperationsmodell','<p>In der Abbildung hält die Kommune 51 % an der Besitzgesellschaft, das Privatunternehmen 49 %. Die Besitzgesellschaft vermietet oder verpachtet an den Betreiber. Die Kommune zahlt ein Betreiberentgelt.</p>']])+
+'<small>Anteile aus der Abbildung auf Folie 162.</small><p>Die Folien nennen als Einsatzfelder Verkehrsinfrastruktur, Immobilienprojekte, technische Anlagen und Wirtschaftsförderung.</p>'+
+say('Was unterscheidet eine PPP von einer GmbH?','Die GmbH ist eine Rechtsform. PPP bezeichnet die langfristige Zusammenarbeit der öffentlichen Hand mit einem privaten Unternehmen.'))
+]);
+</script>
+<script>function quiz(n,qs,open=[]){tests[n]=qs.map(([ref,title,opts,keys,reason])=>({ref,title,opts:opts.split('|'),keys:keys.split('').map(Number),reason}));openTasks[n]=open}
+quiz(1,[
+['9–10','Was bedeutet Wirtschaften in der BWL?','Die gesamte Beschäftigung untersuchen|Über knappe Güter in Betrieben entscheiden|Die Inflation untersuchen','1','Die BWL betrachtet Entscheidungen im Betrieb. Beschäftigung und Inflation stehen hier für die gesamtwirtschaftliche Sicht der VWL.'],
+['9–11','Welche Fragen betrachtet die BWL aus Sicht des Betriebs?','Wie beschafft er Güter?|Wie organisiert er den Vertrieb?|Wie entsteht das Sozialprodukt?','01','Beschaffung und Vertrieb sind betriebliche Aufgaben. Die Entstehung des Sozialprodukts ordnet die Folie der VWL zu.'],
+['12–13','Was trägt laut den Folien zur Leistungslücke in der Verwaltung bei?','Mehr Aufgaben|Weniger Personal|Weniger finanzieller Spielraum|Benchmarking','012','Ein wachsendes Aufgabenvolumen trifft auf weniger Mittel und Personal. Benchmarking gehört zum Steuerungsmodell.'],
+['14–15','Was gehört zum Neuen Steuerungsmodell?','Dezentrale Budgets|Kosten- und Leistungsrechnung|Zentrale Planwirtschaft|Doppelte Buchführung','013','Dezentrale Verantwortung und betriebswirtschaftliche Instrumente sollen die Verwaltung modernisieren. Die zentrale Planwirtschaft ist eine Wirtschaftsordnung.']
+]);
+quiz(2,[
+['19, 165','Du zeichnest das Preis-Mengen-Diagramm. Was gehört auf die senkrechte Achse?','Menge in kg|Preis in Euro|Angebotsüberhang','1','Auf der senkrechten Achse steht der Preis. Auf der waagerechten Achse liest du die Menge ab.'],
+['19','Wo herrscht im Diagramm ein Nachfrageüberhang?','Bei 3,00 €|Bei 5,00 €|Bei 7,50 €','0','Bei 3,00 € liegt die nachgefragte Menge rechts von der angebotenen Menge. In G sind sie gleich. Bei 7,50 € übersteigt das Angebot die Nachfrage.'],
+['19','Was kannst du am Schnittpunkt G ablesen?','Angebot und Nachfrage sind gleich groß.|Die Angebotskurve schneidet die Nachfragekurve.|Es gibt einen Angebotsüberhang.','01','Am Schnittpunkt gehören zum selben Preis dieselben Mengen. Es gibt keinen Überhang.'],
+['26–28','Welche Stufe liegt bei Maslow direkt über den Sicherheitsbedürfnissen?','Selbstverwirklichung|Physiologische Bedürfnisse|Soziale Bedürfnisse|Wertschätzung und Einfluss','2','Von unten folgen auf die körperlichen Bedürfnisse zuerst Sicherheit und dann soziale Bedürfnisse.'],
+['32, 34','A und B bearbeiten gleich viele Anträge. A braucht weniger Mitarbeiter. Was passt zu diesem Vergleich?','Außenstelle A ist wirtschaftlicher.|Minimumprinzip|Maximumprinzip|Außenstelle B ist wirtschaftlicher.','01','Das Ergebnis steht fest. A erreicht es bei gleichen Bedingungen mit weniger Personal. Das ist das Minimumprinzip.'],
+['32, 34','B und C haben gleich viele Mitarbeiter. C bearbeitet mehr Anträge. Welches Prinzip erklärt den Vorteil?','Minimumprinzip|Maximumprinzip|Prinzip des Privateigentums','1','Die Mittel stehen fest. C erzielt damit das größere Ergebnis.'],
+['32, 34, 48','A und C unterscheiden sich bei Personal und Antragszahl. Welche Größe vergleicht den Ertrag ihrer Arbeit je eingesetzter Person?','Anträge pro Mitarbeiter und Jahr|Anträge insgesamt|Mitarbeiter insgesamt','0','Ein reiner Mengenvergleich blendet den unterschiedlichen Einsatz aus. Bei den Angaben der Aufgabe hat A mehr Anträge pro Mitarbeiter als C.'],
+['48–51, 165','Welche Größen gehören bei den Vasen zur mengenbezogenen Produktivität?','Anzahl der Vasen|Wert einer Vase|Eingesetzte Kilogramm Glas|Glaspreis je kg','02','Produktivität vergleicht Ausbringungsmenge und Einsatzmenge. Preise brauchst du für den Wertvergleich.'],
+['49–51','Welche Verhältnisse beschreiben Wirtschaftlichkeit?','Leistung ÷ Kosten|Ausbringungsmenge ÷ Einsatzmenge|Ertrag ÷ Aufwand','02','Wirtschaftlichkeit vergleicht Werte. Die Mengenformel beschreibt Produktivität.'],
+['52–53, 165','Welche Kennzahl passt zur Frage, welche Rendite das Geld der Eigentümer bringt?','Umsatzrentabilität|Eigenkapitalrentabilität|Maschinenproduktivität','1','Die Eigenkapitalrentabilität setzt den Gewinn ins Verhältnis zum Eigenkapital und drückt ihn in Prozent aus.'],
+['52–53','Welche Größe steht bei der Umsatzrentabilität unter dem Bruchstrich?','Umsatz|Eigenkapital|Gesamtkapital','0','Die Umsatzrentabilität fragt, welcher Anteil des Umsatzes als Gewinn bleibt. Ein höherer Gewinn bedeutet daher nicht automatisch eine höhere Umsatzrentabilität.'],
+['55–56','Was unterscheidet bei Sonora Desert die Vasen von den Kugeln?','Die Vasen verlangen mehr Können.|Die Vasen haben den höheren Verkaufspreis.|Die Vasen haben die höhere Tagesstückzahl.','01','Die Vasen sind anspruchsvoller und erzielen einen höheren Stückpreis. Bei den Kugeln werden täglich mehr Stück hergestellt.']
+],[
+['25','Recherche zu Wirtschaftssektoren','Ermittle die Zahl der Erwerbstätigen in Deutschland im tertiären und sekundären Sektor. Wie viele davon arbeiten im öffentlichen Dienst? Wie lassen sich die Gruppen weiter unterteilen? Die Folie liefert dafür keine fertigen Zahlen.'],
+['27','Eigene Bedürfnisse einordnen','Welche Wünsche fallen dir ein? Ordne sie in Gruppen und begründe deine Einteilung.'],
+['51, 55–56','Produktivität und Wirtschaftlichkeit verbessern','Welche Änderungen könnten bei den Vasen eine Steigerung um 10 % bewirken? Diskutiere bei Sonora Desert die Folgen einer Schließung der Vasenabteilung und einer Versetzung zu den Kugeln. Welche Maßnahmen würdest du vorschlagen? Es gibt mehrere begründbare Antworten.']
+]);
+quiz(3,[
+['57–59','Warum müssen Behörden wirtschaftlich handeln?','Sie setzen knappe Güter ein.|Haushaltsregeln verlangen Sparsamkeit und Wirtschaftlichkeit.|Die Erzielung von Gewinn ist ihr Hauptziel.','01','Knappe Mittel und Haushaltsregeln verlangen wirtschaftliches Handeln. Behörden richten ihre Aufgaben am Gemeinwohl aus.'],
+['58','Wer prüft nach Art. 114 Abs. 2 GG laut Folie die Wirtschaftlichkeit der Haushaltsführung des Bundes?','Der Stadtrat|Der Bundesrechnungshof|Die Verbandsversammlung','1','Die Folie nennt den Bundesrechnungshof. Er prüft auch die Ordnungsmäßigkeit.'],
+['60–62','Welche Frage beschreibt ein Sachziel?','Was soll erreicht werden?|Wie soll die Aufgabe erfüllt werden?','0','Das Sachziel beschreibt die Leistung. Das Formalziel beschreibt, wie sie erbracht werden soll.'],
+['62–63','Welche Beispiele sind Formalziele?','Wirtschaftlichkeit|Kundenzufriedenheit|Umweltverträglichkeit|Verringerung der Krankenhausbetten','012','Die ersten drei betreffen die Art und Qualität der Leistung. Die konkrete Verringerung der Betten nennt die Vorlesung als Sachziel.'],
+['63','Bürgernähe fördert die Kundenzufriedenheit. Welche Zielbeziehung liegt vor?','Zielkonflikt|Zielneutralität|Zielkonkordanz','2','Die Verwirklichung des einen Ziels hilft dem anderen. Die Ziele sind komplementär.']
+],[['65–66','Ziele und Notwendigkeit','Konkretisiere die Ziele aus den Tabellen für Unternehmen und öffentliche Betriebe. Sind öffentliche Betriebe oder Verwaltungsbetriebe überhaupt notwendig? Begründe deinen Standpunkt.']]);
+quiz(4,[
+['67–68','Was gehört beim Transformationsprozess zum Output?','Güter und Dienstleistungen|Die eingesetzten Produktionsfaktoren|Die Verbindung der Faktoren','0','Der Output ist das Ergebnis. Die Faktoren bilden den Input, ihre Kombination ist der Prozess.'],
+['69–72','Welche Beispiele ordnet die Übersicht den Betriebsmitteln zu?','Maschinen|Gebäude|Leim|Werkzeuge','013','Maschinen, Gebäude und Werkzeuge sind Betriebsmittel. Leim ist beim Beispiel der Buchherstellung ein Hilfsstoff.'],
+['69–72','Was gehört zu den Werkstoffen?','Rohstoffe|Betriebsstoffe|Planung|Hilfsstoffe','013','Rohstoffe, Hilfsstoffe und Betriebsstoffe gehören zusammen. Planung ist eine Aufgabe der Leitung.'],
+['69, 71–72','Welche Entscheidungen oder Aufgaben sind laut Folie derivativ?','Grundsätze der Personalpolitik|Planung|Organisation|Kontrolle','123','Planung, Organisation und Kontrolle leiten sich aus Grundsatzentscheidungen ab. Die Personalpolitik ist hier originär.'],
+['69–72','Wer ist vor allem bei Dienstleistungen der externe Faktor?','Betriebsleitung|Kunde|Konstrukteur als Mitarbeiter','1','Der Kunde ist als Außenstehender an der Leistung beteiligt.']
+],[['72','Produktionsfaktoren übertragen','Ein PC-Vertrieb konfiguriert, montiert, testet und verschickt PCs. Nenne je Produktionsfaktor zwei Beispiele. Übertrage die Einteilung auf Chemieindustrie, Versicherung, Hochschule für Verwaltungsbeamte, Automobilzulieferer für Getriebe und Viehzuchtbetrieb. Die Folie gibt keine feste Musterliste vor.']]);
+quiz(5,[
+['76–77, 80, 88, 165','Wozu dienen die Beschaffungsregeln laut den Folien?','Gleichbehandlung und Transparenz sichern|Wettbewerb um das wirtschaftlichste Angebot ermöglichen|Öffentliche Mittel sparsam einsetzen|Die Eigenkapitalrendite erhöhen','012','Die öffentliche Hand hat große Nachfragemacht. Die Regeln verlangen einen nachvollziehbaren Wettbewerb und einen wirtschaftlichen Mitteleinsatz.'],
+['79, 88–89','Die Stadt plant eine Datenbankanwendung für 300.000 €. Welche Ebene ist nach dem Schwellenwert für allgemeine Dienstleistungen öffentlicher Auftraggeber maßgeblich?','Vergabe unterhalb der EU-Schwelle|Europaweite Ausschreibung','1','Die Folie nennt 216.000 € netto. Der Kostenrahmen liegt darüber. Der Fall allein erzwingt keine einzige konkrete Verfahrensart.'],
+['78, 89','Welche Regelwerke nennt die Vorlesung für EU-Vergaberichtlinien und den Ablauf eines allgemeinen Vergabeverfahrens?','GWB|VgV|Eigenbetriebsverordnung','01','Das GWB setzt laut Folie die Vergaberichtlinien um. Die VgV regelt den Ablauf. Die Eigenbetriebsverordnung betrifft die Organisationsform.'],
+['85–86, 89','Welche Angaben gehören laut Folie zur offenen Ausschreibung?','Genaue Leistungsbeschreibung|Abgabetermin und Formvorgaben|Erwartungen an die Bieter|Festgelegter Kreis ausgewählter Bieter','012','Die Leistung, die Anforderungen und die Abgabe müssen klar beschrieben sein. Der Bieterkreis ist beim offenen Verfahren unbeschränkt.'],
+['93–96','Wann löst das Bestellpunktverfahren eine Bestellung aus?','Bei Erreichen des Meldebestands|In festen Zeitabständen|Erst beim Höchstbestand','0','Der Bestand wird nach jedem Abgang geprüft. Der Meldebestand berücksichtigt Verbrauch in der Beschaffungszeit und die Reserve.'],
+['99–102','Wonach ordnet die ABC-Analyse die Materialien der Aufgabe ein?','Nach der Beschaffungszeit|Nach dem Anteil am Gesamtwert|Nach dem Bestellrhythmus','1','Der Verbrauchswert bestimmt die Rangfolge. Die Einteilung der Gruppen hängt von den gewählten Grenzen ab.'],
+['106–108, 116','Welche Entscheidungen gehören zur Produktpolitik?','Produktgestaltung|Produktsortiment|Angebot von Nebenleistungen|Wahl der Absatzwege','012','Die Produktpolitik gestaltet das gesamte Angebot. Absatzwege gehören zur Distributionspolitik.'],
+['109–110, 116','Welche Instrumente ordnet die Vorlesung der Distributionspolitik zu?','Vertriebsorganisation|Absatzwege|Marketing-Logistik|Öffentlichkeitsarbeit','012','Diese Instrumente bringen Leistungen zum Abnehmer. Öffentlichkeitsarbeit gehört zur Kommunikationspolitik.'],
+['111–116','Welches Instrument informiert über das Angebot und die Verteilung der Leistungen?','Kommunikationspolitik|Preispolitik|Produktpolitik','0','Kommunikationspolitik nutzt unter anderem Werbung und Öffentlichkeitsarbeit, um zu informieren und Verhalten zu beeinflussen.'],
+['113, 165','Was zeigt die Preisabsatzfunktion unter Normalbedingungen bei einem Wechsel vom höheren p₁ zum niedrigeren p₂?','Eine kleinere mögliche Absatzmenge|Eine größere mögliche Absatzmenge','1','Die Funktion fällt. Zum niedrigeren p₂ gehört die größere Menge x₂.'],
+['117, 120–122','Welcher Begriff beschreibt die Beschaffung des nötigen Kapitals?','Investition|Finanzierung|Absatz','1','Finanzierung beschafft Kapital. Investition verwendet es für Vermögen. Absatz gibt die Leistung an Dritte ab.'],
+['123–126','Ein Gewinn bleibt im Betrieb. Welche Finanzierungsformen treffen zu?','Innenfinanzierung|Fremdfinanzierung|Eigenfinanzierung|Außenfinanzierung','02','Das Kapital entsteht im Betrieb und erhöht das Eigenkapital. Dies ist Selbstfinanzierung.'],
+['123–124, 165','Welche Rolle haben Fremdkapitalgeber bei der Kreditfinanzierung?','Sie sind Gläubiger.|Sie haben Anspruch auf die vereinbarte Rückzahlung.|Sie sind durch den Kredit Gesellschafter.','01','Die Geldgeber haben eine Forderung. Zu den vereinbarten Leistungen gehören Zinsen und Tilgung.'],
+['134–135','Wann beschreibt die Folie einen positiven Leverage-Effekt?','Die Gesamtkapitalrentabilität übersteigt den Fremdkapitalzins.|Der Fremdkapitalzins übersteigt die Gesamtkapitalrentabilität.','0','Wenn das gesamte Kapital mehr erwirtschaftet, als das Fremdkapital an Zinsen kostet, kann der Hebel die Eigenkapitalrendite verbessern.']
+],[['89','Verfahrensalternativen diskutieren','Welche Verfahrensalternativen würdest du für die Programmierung prüfen? Begründe deine Auswahl und erkläre, welche Unterlagen vorzubereiten und zu veröffentlichen sind.'],['110','Verteilung der Verwaltungsleistungen','Entwickle zwei Fragen zur Distributionspolitik einer Verwaltung. Diskutiere sie und formuliere eine kurze Handlungsempfehlung.'],['116','Absatzpolitik der Verwaltung','Erkläre die Besonderheiten der vier Instrumente aus Sicht der Verwaltung. Wähle je zwei eigene Beispiele und fasse dein Ergebnis kurz schriftlich zusammen.']]);
+quiz(7,[
+['148–151, 153','Welche drei Merkmale kennzeichnen den Regiebetrieb im Vergleich zum Eigenbetrieb?','Amt oder Teil eines Amtes|Wirtschaftlich unselbstständig|Eigener Wirtschaftsplan|Rechnungslegung im kommunalen Haushalt','013','Der Regiebetrieb ist in die Verwaltung eingegliedert. Er wirtschaftet im Haushalt der Kommune. Ein eigener Wirtschaftsplan gehört zum Eigenbetrieb.'],
+['150–151, 153','Welche drei Merkmale gehören zum Eigenbetrieb?','Sondervermögen der Gemeinde|Wirtschaftlich selbstständig|Eigene Rechtspersönlichkeit|Kaufmännische doppelte Buchführung','013','Der Eigenbetrieb hat einen eigenen Wirtschaftsplan und einen Jahresabschluss. Sein Vermögen ist wirtschaftlich getrennt, gehört aber rechtlich zur Gemeinde.'],
+['149–153','Was haben Regie- und Eigenbetrieb gemeinsam?','Die Kommune ist Arbeitgeber.|Beide haben keine eigene Rechtspersönlichkeit.|Die Kommune haftet unmittelbar und unbeschränkt.|Beide führen einen eigenen Wirtschaftsplan.','012','Beide gehören rechtlich zur Kommune. Die eigene Wirtschaftsführung unterscheidet den Eigenbetrieb vom Regiebetrieb.'],
+['151, 153, 163','X-Stadt erwägt einen Eigenbetrieb für die Bäder. Wer entscheidet dann laut Folie über die Verwendung eines Gewinns?','Werksleitung|Rat|Hauptversammlung','1','Der Rat entscheidet über Gewinnverwendung und strategische Ausrichtung. Die Werksleitung führt den laufenden Betrieb.'],
+['154–155','Wer führt beim Zweckverband die laufenden Geschäfte?','Verbandsversammlung|Vorstand der AG|Verbandsvorsteher','2','Die Verbandsversammlung wählt den Verbandsvorsteher. Er leitet das Tagesgeschäft und trägt die Personalverantwortung.'],
+['157–158, 163, 165','Welche Organe hätte die in X-Stadt diskutierte Spaßbad AG?','Vorstand|Aufsichtsrat|Hauptversammlung|Verbandsversammlung','012','Der Vorstand führt die AG. Der Aufsichtsrat überwacht ihn. Die Hauptversammlung entscheidet etwa über Satzungsänderungen. Die Verbandsversammlung gehört zum Zweckverband.'],
+['158–159, 163','Welche Beteiligung bezeichnet die Folie zur AG als Sperrminorität, mit der X-Stadt Satzungsänderungen blockieren kann?','Mehr als 25 % des Grundkapitals|49 % an der Besitzgesellschaft im Kooperationsmodell|51 % an der Besitzgesellschaft im Kooperationsmodell','0','Folie 159 nennt mehr als 25 % des Grundkapitals. Die anderen Anteile stammen aus dem PPP-Modell auf Folie 162.'],
+['156, 160, 163, 165','Welche Aussagen treffen auf die GmbH für die Schwimmbäder zu?','Es gibt Geschäftsführer.|Sie gibt Aktien aus.|Es gibt eine Gesellschaftsversammlung.|Der Aufsichtsrat ist an bestimmte Bedingungen geknüpft.','023','Die GmbH hat Geschäftsführer und eine Gesellschaftsversammlung. Sie gibt keine Aktien aus. Einen Aufsichtsrat nennt die Folie nur unter bestimmten Bedingungen.'],
+['161–163','Wofür steht die PPP-Variante in X-Stadt?','Langfristige Zusammenarbeit zwischen öffentlicher Hand und Privatunternehmen|Ein Amt innerhalb der Gemeinde|Zusammenschluss als Zweckverband','0','PPP bezeichnet die Zusammenarbeit mit privaten Unternehmen. Sie kann von der Planung über die Finanzierung bis zum Betrieb reichen.']
+],[['163','Die drei Schwimmbäder in X-Stadt','Die Gemeinde betreibt zwei Hallenbäder und ein Freibad. Die Kosten steigen. Vergleiche die Vor- und Nachteile eines Eigenbetriebs, einer eigenständigen GmbH, der Spaßbad AG und einer PPP. Welche Variante bevorzugst du und warum? Die Folie gibt keine Rangfolge vor.']]);
+</script>
+<script>const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const paths={
+ book:'M12 6Q8 3 2 4v15q6-1 10 2q4-3 10-2V4q-6-1-10 2v15',
+ map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
+ bookmark:'M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z',
+ landmark:'M2 9h20L12 3 2 9Zm1 10h18M2 22h20M5 11v5m5-5v5m4-5v5m5-5v5',
+ building:'M3 21V4q0-2 2-2h10v19m0-14h6v14M2 21h20M7 6h1m3 0h.5M7 10h1m3 0h.5M7 14h1m3 0h.5M7 21v-3h4v3M18 11h.2M18 15h.2',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5',
+ moon:'M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',
+ notes:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8m-8 4h6',
+ quiz:'M8 5H5a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ menu:'M3 6h18M3 12h18M3 18h18',
+ sidebar:'M3 4H21V20H3ZM9 4V20',
+ close:'M5 5l14 14m0-14L5 19',
+ check:'M4 13l5 5L20 6',
+ chev:'M6 9l6 6 6-6',
+ graph:'M3 3v18h18M6 17l5-4 4-5 3-5M6 5l4 4 5 4 6 3',
+ chart:'M4 20v-6m5 6V7m5 13V3m5 17v-9',
+ bag:'M3 7h18l1 14H2L3 7ZM8 10V6a4 4 0 0 1 8 0v4',
+ sound:'M3 9h5l12-5v15L8 15H3V9Zm5 6 2 6H6l-2-6M8 9v6',
+ coins:'M13 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM9 15a6.5 6.5 0 1 0 7-7m0 3-2 4h4l-2 4',
+ layers:'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+ star:'m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z',
+ calc:'M5 2h14v20H5zM8 5h8v4H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1',
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V5ZM5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ grad:'M2 9 12 4 22 9 12 14 2 9ZM6 11v6q6 5 12 0v-6m4-2v7',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 12h.1'
+};
+function ic(name){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[name]+'"/></svg>'}
+const logo='<svg class="logo" aria-hidden="true" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 31Q15 25 2 25V6l4 .3M20 31Q25 25 38 25V6l-4 .3"/><path d="M20 29V8Q15 3 7 2V21Q14 21 20 29ZM20 29V8Q25 3 33 2V21Q26 21 20 29Z" fill="currentColor" fill-opacity=".12"/></svg>';
+const all=Object.values(chapters), allTopics=all.flatMap(c=>c.sections.map(s=>({...s,n:c.id})));
+const total=allTopics.length+Object.values(tests).flat().length;
+const links=[[2,'markt','Preis-Mengen-Diagramm','graph'],[2,'kennzahlen','Kennzahlen & Formeln','chart'],[2,'maslow','Maslow-Pyramide','layers'],[5,'beschaffung','Beschaffung','bag'],[5,'marketing','Marketing','sound'],[5,'finanzierung','Finanzierung','coins']];
+let n,chapter,question=0,st={learned:{},saved:{},answers:{},position:{}},allowed=true,timer,observer;
+try{st={...st,...JSON.parse(localStorage.getItem('oebwl.study.v1')||'{}')}}catch{allowed=false}
+const sidebar=$('aside'), modal=$('dialog'), main=$('main'), mobile=window.matchMedia('(max-width: 930px)');
+const toast=msg=>{let t=$('.toast');t.hidden=false;t.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2600)}
+function persist(){try{localStorage.setItem('oebwl.study.v1',JSON.stringify(st))}catch{allowed=false}progress()}
+function progress(){
+ const count=Object.values(st.learned).filter(Boolean).length+Object.values(st.answers).filter(a=>a.ok).length;
+ const pct=Math.round(count/total*100);
+ $('.progress').innerHTML='<div><b>Lernfortschritt</b><strong>'+pct+' %</strong></div><progress value="'+count+'" max="'+total+'" aria-label="Lernfortschritt"></progress><button class="hint" data-act="progress">'+(allowed?count+' von '+total+' Lernzielen':'Nur für diese Sitzung')+'</button>';
+ for(const b of $$('[data-save]')){
+  let on=!!st.saved[b.dataset.save];b.setAttribute('aria-pressed',String(on));b.title=on?'Aus Merkliste entfernen':'Abschnitt merken';b.setAttribute('aria-label',b.title+' · '+allTopics.find(x=>x.id===b.dataset.save).name)
+ }
+ for(const b of $$('[data-learn]')){
+  let on=!!st.learned[b.dataset.learn];b.setAttribute('aria-pressed',String(on));b.innerHTML='<span class="circle">'+(on?ic('check'):'')+'</span>'+(on?'Gelernt':'Als gelernt markieren')
+ }
+ let saved=Object.values(st.saved).filter(Boolean).length;
+ $('.save-count').textContent=saved||'';
+ for(const b of $$('[data-chapter]')){const k=b.dataset.chapter; b.classList.toggle('done',chapters[k].sections.every(s=>st.learned[s.id])&&tests[k].every((_,i)=>st.answers[k+'-'+i]?.ok))}
+}
+function theme(){
+ const light=document.documentElement.hasAttribute('data-light'),b=$('[data-act="theme"]');
+ b.innerHTML=ic(light?'moon':'sun');b.title=light?'Dunklen Modus einschalten':'Hellen Modus einschalten';b.setAttribute('aria-label',b.title);
+ $('meta[name=theme-color]').content=light?'#f8f9fa':'#111417'
+}
+function topicHTML(s){
+ return '<section class="topic" id="'+s.id+'"><div class="section-title"><h2>'+s.name+'</h2><button class="iconbtn" data-save="'+s.id+'">'+ic('bookmark')+'</button></div>'+s.html+'<footer><span class="ref">'+ic('notes')+' Folien '+s.ref+'</span><button data-learn="'+s.id+'"></button></footer></section>'
+}
+function build(){
+ const m=(standalone?location.hash:location.pathname).match(standalone?/^#k(\d+)/:/kapitel-(\d+)/);
+ n=m&&chapters[m[1]]?+m[1]:1;chapter=chapters[n];question=st.position[n]||0;
+ document.title=chapter.title+' · ÖBWL';
+ sidebar.innerHTML='<div class="brand">'+logo+'<div>ÖBWL<span>Fachgespräch</span></div><button class="iconbtn mobile" aria-label="Menü schließen" data-act="closeNav">'+ic('close')+'</button></div>'+
+ '<button class="search" data-act="search">'+ic('search')+'Thema suchen<kbd>/</kbd></button>'+
+ '<nav><h2>Kapitel</h2>'+all.map(c=>'<a data-chapter="'+c.id+'" class="side-link" '+(n===c.id?'aria-current="page"':'')+' href="'+route(c.id)+'"><span class="num">0'+c.id+'</span>'+c.short+'<span class="checked">'+ic('check')+'</span></a>').join('')+
+ '<h2>Schwerpunkte</h2>'+links.map(([k,id,t,i])=>'<a class="shortcut" href="'+route(k,id)+'">'+ic(i)+t+'</a>').join('')+'</nav><div class="progress"></div>';
+ main.innerHTML='<header><div class="wrap bar"><button aria-label="Kapitelnavigation umschalten" class="iconbtn" data-act="menu" aria-controls="sidebar">'+ic('menu')+'</button><span class="crumb">Fachgespräch</span><span class="sep">/</span><span>Kapitel '+n+'</span><div class="spacer"></div><button class="iconbtn mobile" data-act="search" aria-label="Suchen">'+ic('search')+'</button><button data-act="saved" class="saved" aria-label="Merkliste öffnen">'+ic('bookmark')+'<span>Merkliste</span><b class="save-count"></b></button><span class="divider"></span><button class="iconbtn" data-act="theme"></button></div></header>'+
+ '<div class="hero"><div class="wrap cover">'+engraving()+'<div class="caption"><div class="eyebrow"><span></span>Kapitel '+n+(n===7?'<em></em>'+ic('star')+' Schwerpunkt':'')+'</div><h1>'+chapter.title+'</h1><div class="meta"><span>'+ic('notes')+'Folien '+chapter.pages+'</span><span>'+ic('layers')+chapter.sections.length+' Themen</span><span>'+ic('quiz')+tests[n].length+' Fragen</span></div></div></div></div>'+
+ '<div class="tabrow"><div class="wrap tabs"><a href="'+route(n,'lernstoff')+'" class="selected">'+ic('book')+'Lernstoff</a><a href="'+route(n,'aufgaben')+'">'+ic('quiz')+'Aufgaben</a><div class="spacer"></div><button data-act="contents" aria-label="Kapitelinhalt anzeigen">'+ic('list')+'<span>Inhalt</span>'+ic('chev')+'</button></div></div>'+
+ '<div class="wrap reading"><div id="lernstoff">'+chapter.sections.map(topicHTML).join('')+'</div><section id="aufgaben"><div class="eyebrow"><span></span>Kapitel '+n+'</div><h2>Aufgaben</h2><p class="muted">'+([1,3].includes(n)?'Selbsttest zu den Aussagen der Folien.':'Selbsttest zu den Aufgaben und Fachbegriffen der Folien.')+'</p><div id="quiz"></div>'+
+ (openTasks[n].length?'<div class="open"><h3>Offene Aufgaben</h3><p class="muted">Zum Besprechen, ohne Bewertung.</p>'+openTasks[n].map(([ref,title,body])=>details(title,'<p>'+body+'</p><small>PDF · S. '+ref+'</small>')).join('')+'</div>':'')+
+ '</section><div class="end"><a href="'+route(n)+'">Zum Kapitelanfang</a><button data-act="contents">Kapitelinhalt</button></div><p class="source">Grundlage · HSPV-Vorlesung ÖBWL 2026, Michael Kirsch</p></div>';
+ for(const el of $$('[data-icon]'))el.innerHTML=ic(el.dataset.icon);
+ document.body.dataset.chapter=n;
+ if($('.pad'))setupPad();
+ theme();quizView();progress();drawer(false);
+ if(observer)observer.disconnect();
+ observer=new IntersectionObserver(updateTab,{threshold:0,rootMargin:'-100px 0px -30% 0px'});observer.observe($('#aufgaben'));
+}
+function setupPad(){
+ let pad=$('.pad'),stroke=null;
+ function xy(e){let pt=pad.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let p=pt.matrixTransform(pad.getScreenCTM().inverse());return p.x.toFixed(1)+' '+p.y.toFixed(1)}
+ pad.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  pad.setPointerCapture(e.pointerId);
+  stroke=document.createElementNS('http://www.w3.org/2000/svg','path');
+  stroke.setAttribute('stroke',$('[data-pen=offer]').getAttribute('aria-pressed')==='true'?'var(--gold)':'var(--sky)');
+  stroke.setAttribute('d','M'+xy(e));$('.strokes').append(stroke)
+ };
+ pad.onpointermove=e=>{if(stroke&&e.isPrimary&&pad.hasPointerCapture(e.pointerId))stroke.setAttribute('d',stroke.getAttribute('d')+'L'+xy(e))};
+ pad.onlostpointercapture=()=>stroke=null;
+ for(let b of $$('[data-pen]'))b.onclick=()=>$$('[data-pen]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+}
+function updateTab(){
+ let bottom=$('#aufgaben').getBoundingClientRect().top<=Math.max(180,innerHeight*.42)||scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+ $$('.tabs a').forEach((a,i)=>{a.classList.toggle('selected',!!i===bottom);if(!!i===bottom)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+function gotoHash(){
+ let id=standalone?location.hash.split('/')[1]:location.hash.slice(1);
+ if(standalone&&Number(location.hash.match(/^#k(\d+)/)?.[1]||1)!==n)build();
+ let target=id?document.getElementById(id):null;
+ if(target)target.scrollIntoView({block:'start'});else scrollTo(0,0);
+ updateTab()
+}
+function drawer(show){
+ document.body.classList.toggle('drawer',show&&mobile.matches);
+ $('.shade').hidden=!show||!mobile.matches;
+ sidebar.inert=mobile.matches&&!show;main.inert=show&&mobile.matches;
+ if(show&&mobile.matches)$('button',sidebar).focus();
+}
+function dialog(title,body,kind=''){
+ if(document.body.classList.contains('drawer'))drawer(false);
+ modal.innerHTML='<div class="dialogtop"><h2 id="modalHeading">'+title+'</h2><button data-act="close" class="iconbtn" aria-label="Schließen">'+ic('close')+'</button></div>'+body;modal.className=kind;modal.showModal()
+}
+const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+const plain=s=>{let e=document.createElement('div');e.innerHTML=s;return e.textContent.trim()};
+function results(list,mode){
+ return '<div class="matches">'+list.map(s=>'<a href="'+route(s.n,s.id)+'"><span>'+s.name+'<small>Kapitel '+s.n+' · S. '+s.ref+'</small></span>'+(st.learned[s.id]?ic('check'):'')+'</a>').join('')+(mode==='contents'?'<a href="'+route(n,'aufgaben')+'">Aufgaben'+ic('quiz')+'</a>':'')+'</div>'
+}
+function search(){
+ dialog('Thema suchen','<input type="search" placeholder="Begriff eingeben" aria-label="Suchbegriff" autocomplete="off"><div class="hits"></div>');
+ const input=$('input',modal);
+ input.oninput=()=>{
+  const q=norm(input.value),r=allTopics.filter(s=>norm(s.name+plain(s.html)).includes(q)).sort((a,b)=>Number(norm(b.name).includes(q))-Number(norm(a.name).includes(q)));
+  $('.hits').innerHTML=r.length?results(r):'<p>Kein passendes Thema gefunden.</p>'
+ };input.oninput();input.focus()
+}
+const key=()=>n+'-'+question;
+function quizView(draft=false){
+ const qs=tests[n],q=qs[question],a=st.answers[key()],multi=q.keys.length>1;
+ const right=qs.filter((_,i)=>st.answers[n+'-'+i]?.ok).length;
+ const answer=a&&!draft;
+ let options=q.opts.map((o,i)=>{
+   let selected=answer&&a.picks.includes(i),valid=q.keys.includes(i),status=answer?(valid?'correct':selected?'wrong':''):'';
+   return '<label class="answer '+status+'"><input type="'+(multi?'checkbox':'radio')+'" name="option" value="'+i+'" '+(selected?'checked ':'')+(answer?'disabled':'')+'><span>'+o+'</span>'+(status?'<span class="validation">'+ic(valid?'check':'close')+'<span>'+(valid?'Richtig':'Falsch')+'</span></span>':'')+'</label>'
+ }).join('');
+ const finished=qs.every((_,i)=>st.answers[n+'-'+i]);
+ $('#quiz').innerHTML='<div class="qbar"><span>Frage '+(question+1)+' von '+qs.length+'</span><span>'+right+' richtig</span></div><div class="steps">'+qs.map((_,i)=>'<button data-idx="'+i+'" aria-label="Frage '+(i+1)+'" class="'+(question===i?'current ':'')+(st.answers[n+'-'+i]?.ok?'pass':st.answers[n+'-'+i]?'fail':'')+'"></button>').join('')+'</div>'+
+ '<form><fieldset><legend>'+q.title+'</legend><p class="muted">'+(multi?'Mehrere Antworten sind richtig.':'Eine Antwort ist richtig.')+'</p>'+options+'</fieldset>'+
+ (answer?'<div class="feedback '+(a.ok?'ok':'no')+'" role="status"><h4>'+ic(a.ok?'check':'close')+(a.ok?'Richtig':'Noch nicht richtig')+'</h4><p>'+q.reason+'</p><small>Fundstelle · PDF S. '+q.ref+'</small></div>':'')+
+ (finished&&answer?'<p class="summary">'+right+' von '+qs.length+' Fragen richtig beantwortet.</p>':'')+
+ '<div class="actions"><button type="button" class="minor" data-act="prev" '+(!question?'disabled':'')+'>Zurück</button><div class="spacer"></div>'+
+ (answer?'<button type="button" class="minor" data-act="retry">Nochmal</button><button type="button" class="primary" data-act="next">'+(question<qs.length-1?'Weiter':!finished?'Offene Frage':right<qs.length?'Fehler üben':'Übersicht')+'</button>':'<button type="submit" class="primary" disabled>Antwort prüfen</button>')+'</div></form>';
+ const form=$('form',$('#quiz'));
+ form.onchange=()=>{let b=$('[type=submit]',form);if(b)b.disabled=!$('input:checked',form)};
+ form.onsubmit=e=>{
+   e.preventDefault();if(answer)return;
+   let picks=$$('input:checked',form).map(el=>+el.value);if(!picks.length)return;
+   st.answers[key()]={ok:picks.length===q.keys.length&&picks.every(i=>q.keys.includes(i)),picks};
+   persist();quizView();$('.feedback').scrollIntoView({block:'nearest'});$('[data-act=next]').focus({preventScroll:true})
+ }
+}
+function goQuestion(i,draft=false){
+ question=i;st.position[n]=i;persist();quizView(draft);$('#quiz').scrollIntoView({block:'start'});
+}
+function overview(){
+ dialog('Dein Lernfortschritt','<p>Jedes als gelernt markierte Thema und jede richtig beantwortete Frage zählen einmal. Die Daten bleiben in diesem Browser.</p>'+all.map(c=>'<a class="stat" href="'+route(c.id)+'"><span>'+c.short+'</span><b>'+(c.sections.filter(s=>st.learned[s.id]).length+tests[c.id].filter((_,i)=>st.answers[c.id+'-'+i]?.ok).length)+' / '+(c.sections.length+tests[c.id].length)+'</b></a>').join('')+'<button class="minor reset" data-act="reset">'+ic('reset')+' Lernfortschritt zurücksetzen</button>')
+}
+const actions={
+ clearDraw(){$('.strokes').replaceChildren()},
+ guide(){let b=$('[data-act=guide]'),on=b.getAttribute('aria-pressed')==='false';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Vorlage ausblenden':'Vorlage einblenden';$('.guide').setAttribute('visibility',on?'visible':'hidden')},
+ search,progress:overview,
+ saved(){let list=allTopics.filter(s=>st.saved[s.id]);dialog('Merkliste',list.length?results(list):'<p>Deine Merkliste ist leer. Mit dem Lesezeichen neben einer Überschrift merkst du dir das Thema.</p>')},
+ contents(){dialog('Kapitel '+n+' · Inhalt',results(allTopics.filter(s=>s.n===n),'contents'))},
+ menu(){if(mobile.matches)drawer(true);else document.body.classList.toggle('collapsed')},
+ closeNav(){drawer(false);$('[data-act=menu]').focus()},
+ close(){modal.close()},
+ theme(){let light=document.documentElement.toggleAttribute('data-light');try{localStorage.setItem('oebwl.theme',light?'light':'dark')}catch{}theme()},
+ reset(){dialog('Fortschritt zurücksetzen?','<p>Alle Lernmarkierungen und Antworten in diesem Browser werden gelöscht. Die Merkliste bleibt erhalten.</p><div class="actions"><button class="minor" data-act="close">Abbrechen</button><button class="primary" data-act="confirm">Zurücksetzen</button></div>')},
+ confirm(){st.learned={};st.position={};st.answers={};question=0;persist();quizView();modal.close();toast('Lernfortschritt zurückgesetzt')},
+ retry(){goQuestion(question,true)},
+ prev(){if(question)goQuestion(question-1)},
+ next(){if(question<tests[n].length-1)return goQuestion(question+1);let i=tests[n].findIndex((_,j)=>!st.answers[n+'-'+j]);if(i===-1)i=tests[n].findIndex((_,j)=>!st.answers[n+'-'+j]?.ok);if(i===-1)overview();else goQuestion(i,!!st.answers[n+'-'+i])}
+};
+document.addEventListener('click',e=>{
+ let target=e.target;
+ if(target===$('.shade'))return actions.closeNav();
+ if(target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();return}
+ let link=target.closest('a');
+ if(link){if(modal.open)modal.close();drawer(false);if(link.href===location.href){e.preventDefault();gotoHash()}return}
+ let b=target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.act)actions[d.act]();
+ if(d.idx!=null)goQuestion(+d.idx);
+ if(d.save){st.saved[d.save]=!st.saved[d.save];persist();toast(st.saved[d.save]?'In der Merkliste gespeichert':'Aus der Merkliste entfernt')}
+ if(d.learn){st.learned[d.learn]=!st.learned[d.learn];persist();toast(st.learned[d.learn]?'Thema als gelernt markiert':'Lernmarkierung entfernt')}
+ if(d.switch!=null){let sw=b.closest('.switcher');$$(':scope > .choices button',sw).forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));$$(':scope > .panes > div',sw).forEach((el,i)=>el.hidden=i!==+d.switch)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('drawer'))actions.closeNav();
+ if((e.key==='/'||(e.key==='k'&&(e.ctrlKey||e.metaKey)))&&!modal.open&&e.target.tagName!=='INPUT'){e.preventDefault();search()}
+});
+mobile.addEventListener('change',()=>drawer(false));
+addEventListener('scroll',updateTab,{passive:true});
+addEventListener('hashchange',gotoHash);
+addEventListener('pageshow',e=>{if(e.persisted){try{let fresh=JSON.parse(localStorage.getItem('oebwl.study.v1'));if(fresh)st=fresh;document.documentElement.toggleAttribute('data-light',localStorage.getItem('oebwl.theme')==='light');theme();progress();quizView()}catch{}}});
+build();if(location.hash)requestAnimationFrame(gotoHash);
+</script>
+</body>
+</html>
